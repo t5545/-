@@ -1,1 +1,3223 @@
-l
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>极简塔防 · 放置版 (Minimalist Idle TD)</title>
+<style>
+
+    /* Offline Preflight & Utility Styles (Zero External Network Dependencies) */
+    *, ::before, ::after { box-sizing: border-box; border: 0 solid rgba(148,163,184,0.14); }
+    button, input { font-family: inherit; color: inherit; margin: 0; padding: 0; background: transparent; }
+    h1, h2, h3, p { margin: 0; }
+
+    .-translate-x-1\/2 { transform:translateX(-50%); }
+    .absolute { position:absolute; }
+    .accent-amber-400 { accent-color:#fbbf24; }
+    .backdrop-blur { backdrop-filter:blur(8px); }
+    .backdrop-blur-sm { backdrop-filter:blur(4px); }
+    .bg-\[\#090d16\] { background-color:#090d16; }
+    .bg-\[\#0b101b\] { background-color:#0b101b; }
+    .bg-amber-400 { background-color:#fbbf24; }
+    .bg-amber-400\/80 { background-color:rgba(251,191,36,0.8); }
+    .bg-amber-500 { background-color:#f59e0b; }
+    .bg-amber-500\/20 { background-color:rgba(245,158,11,0.2); }
+    .bg-amber-950\/40 { background-color:rgba(69,26,3,0.4); }
+    .bg-amber-950\/90 { background-color:rgba(69,26,3,0.9); }
+    .bg-emerald-500 { background-color:#10b981; }
+    .bg-emerald-500\/15 { background-color:rgba(16,185,129,0.15); }
+    .bg-emerald-950\/90 { background-color:rgba(2,44,34,0.9); }
+    .bg-fuchsia-950\/90 { background-color:rgba(74,4,78,0.9); }
+    .bg-gradient-to-r { background-image:linear-gradient(to right,var(--tw-grad-from),var(--tw-grad-via,var(--tw-grad-to)),var(--tw-grad-to)); }
+    .bg-purple-950\/40 { background-color:rgba(59,7,100,0.4); }
+    .bg-rose-500\/20 { background-color:rgba(244,63,94,0.2); }
+    .bg-rose-600 { background-color:#e11d48; }
+    .bg-rose-950\/50 { background-color:rgba(76,5,25,0.5); }
+    .bg-rose-950\/60 { background-color:rgba(76,5,25,0.6); }
+    .bg-sky-400 { background-color:#38bdf8; }
+    .bg-slate-500\/80 { background-color:rgba(100,116,139,0.8); }
+    .bg-slate-800 { background-color:#1e293b; }
+    .bg-slate-800\/40 { background-color:rgba(30,41,59,0.4); }
+    .bg-slate-800\/80 { background-color:rgba(30,41,59,0.8); }
+    .bg-slate-800\/90 { background-color:rgba(30,41,59,0.9); }
+    .bg-slate-900 { background-color:#0f172a; }
+    .bg-slate-900\/50 { background-color:rgba(15,23,42,0.5); }
+    .bg-slate-900\/70 { background-color:rgba(15,23,42,0.7); }
+    .bg-slate-900\/75 { background-color:rgba(15,23,42,0.75); }
+    .bg-slate-900\/80 { background-color:rgba(15,23,42,0.8); }
+    .bg-slate-900\/90 { background-color:rgba(15,23,42,0.9); }
+    .bg-slate-950\/75 { background-color:rgba(2,6,23,0.75); }
+    .bg-slate-950\/80 { background-color:rgba(2,6,23,0.8); }
+    .bg-slate-950\/90 { background-color:rgba(2,6,23,0.9); }
+    .block { display:block; }
+    .border { border-width:1px;border-style:solid; }
+    .border-amber-400 { border-color:#fbbf24; }
+    .border-amber-400\/45 { border-color:rgba(251,191,36,0.45); }
+    .border-amber-400\/50 { border-color:rgba(251,191,36,0.5); }
+    .border-amber-500\/25 { border-color:rgba(245,158,11,0.25); }
+    .border-amber-500\/30 { border-color:rgba(245,158,11,0.3); }
+    .border-amber-500\/40 { border-color:rgba(245,158,11,0.4); }
+    .border-amber-500\/50 { border-color:rgba(245,158,11,0.5); }
+    .border-b { border-bottom-width:1px;border-bottom-style:solid; }
+    .border-b-2 { border-bottom-width:2px;border-bottom-style:solid; }
+    .border-emerald-500\/35 { border-color:rgba(16,185,129,0.35); }
+    .border-emerald-500\/50 { border-color:rgba(16,185,129,0.5); }
+    .border-fuchsia-500\/45 { border-color:rgba(217,70,239,0.45); }
+    .border-fuchsia-500\/50 { border-color:rgba(217,70,239,0.5); }
+    .border-purple-500\/30 { border-color:rgba(168,85,247,0.3); }
+    .border-rose-400\/40 { border-color:rgba(251,113,133,0.4); }
+    .border-rose-500\/25 { border-color:rgba(244,63,94,0.25); }
+    .border-rose-500\/30 { border-color:rgba(244,63,94,0.3); }
+    .border-rose-800\/50 { border-color:rgba(159,18,57,0.5); }
+    .border-rose-800\/60 { border-color:rgba(159,18,57,0.6); }
+    .border-sky-400\/25 { border-color:rgba(56,189,248,0.25); }
+    .border-slate-700 { border-color:#334155; }
+    .border-slate-700\/70 { border-color:rgba(51,65,85,0.7); }
+    .border-slate-800 { border-color:#1e293b; }
+    .border-slate-800\/60 { border-color:rgba(30,41,59,0.6); }
+    .border-slate-800\/80 { border-color:rgba(30,41,59,0.8); }
+    .border-t { border-top-width:1px;border-top-style:solid; }
+    .border-transparent { border-color:transparent; }
+    .bottom-14 { bottom:3.5rem; }
+    .bottom-3 { bottom:0.75rem; }
+    .cursor-grab { cursor:grab; }
+    .cursor-pointer { cursor:pointer; }
+    .duration-100 { transition-duration:100ms; }
+    .duration-150 { transition-duration:150ms; }
+    .duration-200 { transition-duration:200ms; }
+    .duration-300 { transition-duration:300ms; }
+    .fixed { position:fixed; }
+    .flex { display:flex; }
+    .flex-1 { flex:1 1 0%; }
+    .flex-col { flex-direction:column; }
+    .flex-wrap { flex-wrap:wrap; }
+    .font-bold { font-weight:700; }
+    .font-extrabold { font-weight:800; }
+    .font-medium { font-weight:500; }
+    .font-semibold { font-weight:600; }
+    .from-amber-300 { --tw-grad-from:#fcd34d; }
+    .from-fuchsia-500 { --tw-grad-from:#d946ef; }
+    .gap-1\.5 { gap:0.375rem; }
+    .gap-2 { gap:0.5rem; }
+    .gap-3 { gap:0.75rem; }
+    .grid { display:grid; }
+    .grid-cols-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .grid-cols-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .h-1 { height:0.25rem; }
+    .h-1\.5 { height:0.375rem; }
+    .h-10 { height:2.5rem; }
+    .h-12 { height:3rem; }
+    .h-2 { height:0.5rem; }
+    .h-2\.5 { height:0.625rem; }
+    .h-3 { height:0.75rem; }
+    .h-72 { height:18rem; }
+    .h-full { height:100%; }
+    .h-screen { height:100vh; }
+    .hidden { display:none; }
+    .hover\:bg-amber-400:hover { background-color:#fbbf24; }
+    .hover\:bg-amber-500\/30:hover { background-color:rgba(245,158,11,0.3); }
+    .hover\:bg-emerald-400:hover { background-color:#34d399; }
+    .hover\:bg-rose-500:hover { background-color:#f43f5e; }
+    .hover\:bg-rose-900\/60:hover { background-color:rgba(136,19,55,0.6); }
+    .hover\:bg-rose-900\/70:hover { background-color:rgba(136,19,55,0.7); }
+    .hover\:bg-slate-700:hover { background-color:#334155; }
+    .hover\:bg-slate-800\/90:hover { background-color:rgba(30,41,59,0.9); }
+    .hover\:text-amber-300:hover { color:#fcd34d; }
+    .hover\:text-slate-200:hover { color:#e2e8f0; }
+    .hover\:text-white:hover { color:#ffffff; }
+    .inline-block { display:inline-block; }
+    .inset-0 { inset:0; }
+    .items-center { align-items:center; }
+    .items-start { align-items:flex-start; }
+    .justify-between { justify-content:space-between; }
+    .justify-center { justify-content:center; }
+    .leading-relaxed { line-height:1.625; }
+    .left-1\/2 { left:50%; }
+    .left-3 { left:0.75rem; }
+    .line-clamp-1 { overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1; }
+    .max-w-md { max-width:28rem; }
+    .max-w-sm { max-width:24rem; }
+    .max-w-xs { max-width:20rem; }
+    .mb-1 { margin-bottom:0.25rem; }
+    .mb-2 { margin-bottom:0.5rem; }
+    .mb-3 { margin-bottom:0.75rem; }
+    .mb-4 { margin-bottom:1rem; }
+    .mb-5 { margin-bottom:1.25rem; }
+    .min-h-0 { min-height:0; }
+    .min-h-\[38px\] { min-height:38px; }
+    .min-h-\[54px\] { min-height:54px; }
+    .min-w-0 { min-width:0; }
+    .min-w-\[38px\] { min-width:38px; }
+    .mt-0\.5 { margin-top:0.125rem; }
+    .mt-1 { margin-top:0.25rem; }
+    .mx-auto { margin-left:auto;margin-right:auto; }
+    .overflow-hidden { overflow:hidden; }
+    .overflow-y-auto { overflow-y:auto; }
+    .p-1\.5 { padding:0.375rem; }
+    .p-2 { padding:0.5rem; }
+    .p-2\.5 { padding:0.625rem; }
+    .p-3 { padding:0.75rem; }
+    .p-4 { padding:1rem; }
+    .p-5 { padding:1.25rem; }
+    .p-6 { padding:1.5rem; }
+    .pointer-events-none { pointer-events:none; }
+    .pt-1 { padding-top:0.25rem; }
+    .pt-2 { padding-top:0.5rem; }
+    .px-1 { padding-left:0.25rem;padding-right:0.25rem; }
+    .px-1\.5 { padding-left:0.375rem;padding-right:0.375rem; }
+    .px-2 { padding-left:0.5rem;padding-right:0.5rem; }
+    .px-2\.5 { padding-left:0.625rem;padding-right:0.625rem; }
+    .px-3 { padding-left:0.75rem;padding-right:0.75rem; }
+    .px-3\.5 { padding-left:0.875rem;padding-right:0.875rem; }
+    .px-5 { padding-left:1.25rem;padding-right:1.25rem; }
+    .py-0\.5 { padding-top:0.125rem;padding-bottom:0.125rem; }
+    .py-1 { padding-top:0.25rem;padding-bottom:0.25rem; }
+    .py-1\.5 { padding-top:0.375rem;padding-bottom:0.375rem; }
+    .py-2 { padding-top:0.5rem;padding-bottom:0.5rem; }
+    .py-2\.5 { padding-top:0.625rem;padding-bottom:0.625rem; }
+    .py-3 { padding-top:0.75rem;padding-bottom:0.75rem; }
+    .py-3\.5 { padding-top:0.875rem;padding-bottom:0.875rem; }
+    .py-8 { padding-top:2rem;padding-bottom:2rem; }
+    .relative { position:relative; }
+    .right-3 { right:0.75rem; }
+    .rotate-45 { transform:rotate(45deg); }
+    .rounded { border-radius:0.25rem; }
+    .rounded-2xl { border-radius:1rem; }
+    .rounded-full { border-radius:9999px; }
+    .rounded-lg { border-radius:0.5rem; }
+    .rounded-xl { border-radius:0.75rem; }
+    .shadow-2xl { box-shadow:0 25px 50px -12px rgba(0,0,0,0.55); }
+    .shadow-\[0_0_10px_\#fbbf24\] { box-shadow:0 0 10px #fbbf24; }
+    .shadow-\[0_0_8px_\#38bdf8\] { box-shadow:0 0 8px #38bdf8; }
+    .shadow-\[0_0_8px_\#f59e0b\] { box-shadow:0 0 8px #f59e0b; }
+    .shadow-amber-500\/20 { box-shadow:0 10px 18px -4px rgba(245,158,11,0.2); }
+    .shadow-emerald-500\/20 { box-shadow:0 10px 18px -4px rgba(16,185,129,0.2); }
+    .shadow-fuchsia-950\/50 { box-shadow:0 10px 18px -4px rgba(74,4,78,0.5); }
+    .shadow-lg { box-shadow:0 10px 15px -3px rgba(0,0,0,0.35),0 4px 6px -4px rgba(0,0,0,0.3); }
+    .shadow-slate-950\/70 { box-shadow:0 10px 18px -4px rgba(2,6,23,0.7); }
+    .shadow-xl { box-shadow:0 20px 25px -5px rgba(0,0,0,0.4),0 8px 10px -6px rgba(0,0,0,0.3); }
+    .shrink-0 { flex-shrink:0; }
+    .tabular-nums { font-variant-numeric:tabular-nums; }
+    .text-\[10px\] { font-size:10px;line-height:1.25; }
+    .text-\[11px\] { font-size:11px;line-height:1.25; }
+    .text-amber-200 { color:#fde68a; }
+    .text-amber-300 { color:#fcd34d; }
+    .text-amber-400 { color:#fbbf24; }
+    .text-amber-400\/75 { color:rgba(251,191,36,0.75); }
+    .text-base { font-size:1rem;line-height:1.5rem; }
+    .text-center { text-align:center; }
+    .text-emerald-200 { color:#a7f3d0; }
+    .text-emerald-300 { color:#6ee7b7; }
+    .text-emerald-400 { color:#34d399; }
+    .text-fuchsia-200 { color:#f5d0fe; }
+    .text-fuchsia-300 { color:#f0abfc; }
+    .text-left { text-align:left; }
+    .text-lg { font-size:1.125rem;line-height:1.75rem; }
+    .text-orange-300 { color:#fdba74; }
+    .text-purple-200 { color:#e9d5ff; }
+    .text-purple-300 { color:#d8b4fe; }
+    .text-right { text-align:right; }
+    .text-rose-300 { color:#fda4af; }
+    .text-rose-400 { color:#fb7185; }
+    .text-sky-300 { color:#7dd3fc; }
+    .text-sky-400 { color:#38bdf8; }
+    .text-sky-400\/75 { color:rgba(56,189,248,0.75); }
+    .text-slate-100 { color:#f1f5f9; }
+    .text-slate-200 { color:#e2e8f0; }
+    .text-slate-300 { color:#cbd5e1; }
+    .text-slate-400 { color:#94a3b8; }
+    .text-slate-500 { color:#64748b; }
+    .text-slate-950 { color:#020617; }
+    .text-sm { font-size:0.875rem;line-height:1.25rem; }
+    .text-white { color:#ffffff; }
+    .text-xl { font-size:1.25rem;line-height:1.75rem; }
+    .text-xs { font-size:0.75rem;line-height:1rem; }
+    .to-amber-400 { --tw-grad-to:#fbbf24; }
+    .to-indigo-500 { --tw-grad-to:#6366f1; }
+    .top-3 { top:0.75rem; }
+    .touch-none { touch-action:none; }
+    .tracking-tight { letter-spacing:-0.025em; }
+    .tracking-wider { letter-spacing:0.05em; }
+    .transition { transition-property:color,background-color,border-color,opacity,transform,box-shadow;transition-duration:150ms; }
+    .transition-all { transition-property:all;transition-duration:150ms; }
+    .uppercase { text-transform:uppercase; }
+    .via-orange-400 { --tw-grad-via:#fb923c; }
+    .via-pink-500 { --tw-grad-via:#ec4899; }
+    .w-10 { width:2.5rem; }
+    .w-12 { width:3rem; }
+    .w-16 { width:4rem; }
+    .w-2\.5 { width:0.625rem; }
+    .w-3 { width:0.75rem; }
+    .w-6 { width:1.5rem; }
+    .w-64 { width:16rem; }
+    .w-full { width:100%; }
+    .w-screen { width:100vw; }
+    .whitespace-nowrap { white-space:nowrap; }
+    .z-10 { z-index:10; }
+    .z-20 { z-index:20; }
+    .z-30 { z-index:30; }
+    .z-50 { z-index:50; }
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    @media (min-width: 640px) {
+      .sm\:block { display:block; }
+      .sm\:gap-1 { gap:0.25rem; }
+      .sm\:gap-1\.5 { gap:0.375rem; }
+      .sm\:gap-3 { gap:0.75rem; }
+      .sm\:h-76 { height:19rem; }
+      .sm\:h-8 { height:2rem; }
+      .sm\:inline-flex { display:inline-flex; }
+      .sm\:min-h-0 { min-height:0; }
+      .sm\:min-w-0 { min-width:0; }
+      .sm\:p-1 { padding:0.25rem; }
+      .sm\:px-2 { padding-left:0.5rem;padding-right:0.5rem; }
+      .sm\:px-2\.5 { padding-left:0.625rem;padding-right:0.625rem; }
+      .sm\:px-4 { padding-left:1rem;padding-right:1rem; }
+      .sm\:py-1 { padding-top:0.25rem;padding-bottom:0.25rem; }
+      .sm\:py-2 { padding-top:0.5rem;padding-bottom:0.5rem; }
+      .sm\:rounded-lg { border-radius:0.5rem; }
+      .sm\:rounded-xl { border-radius:0.75rem; }
+      .sm\:text-\[11px\] { font-size:11px;line-height:1.25; }
+      .sm\:text-base { font-size:1rem;line-height:1.5rem; }
+      .sm\:text-sm { font-size:0.875rem;line-height:1.25rem; }
+      .sm\:text-xs { font-size:0.75rem;line-height:1rem; }
+      .sm\:w-28 { width:7rem; }
+      .sm\:w-8 { width:2rem; }
+      .sm\:w-80 { width:20rem; }
+    }
+    @media (min-width: 768px) {
+      .md\:inline { display:inline; }
+      .md\:inline-flex { display:inline-flex; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:border-l { border-left-width:1px;border-left-style:solid; }
+      .lg\:border-t-0 { border-top-width:0px; }
+      .lg\:flex-row { flex-direction:row; }
+      .lg\:grid-cols-1 { grid-template-columns:repeat(1,minmax(0,1fr)); }
+      .lg\:h-full { height:100%; }
+      .lg\:hidden { display:none; }
+      .lg\:inline { display:inline; }
+      .lg\:min-h-0 { min-height:0; }
+      .lg\:p-2\.5 { padding:0.625rem; }
+      .lg\:px-2\.5 { padding-left:0.625rem;padding-right:0.625rem; }
+      .lg\:px-3 { padding-left:0.75rem;padding-right:0.75rem; }
+      .lg\:py-1\.5 { padding-top:0.375rem;padding-bottom:0.375rem; }
+      .lg\:py-2 { padding-top:0.5rem;padding-bottom:0.5rem; }
+      .lg\:py-2\.5 { padding-top:0.625rem;padding-bottom:0.625rem; }
+      .lg\:rounded-lg { border-radius:0.5rem; }
+      .lg\:text-\[11px\] { font-size:11px;line-height:1.25; }
+      .lg\:text-xs { font-size:0.75rem;line-height:1rem; }
+      .lg\:w-80 { width:20rem; }
+    }
+    @media (min-width: 1280px) {
+      .xl\:w-88 { width:22rem; }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #0b101b;
+      color: #e2e8f0;
+      user-select: none;
+    }
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .tier-badge-0 { background: #e2e8f0; color: #0f172a; }
+    .tier-badge-1 { background: #22c55e; color: #052e16; }
+    .tier-badge-2 { background: #38bdf8; color: #082f49; }
+    .tier-badge-3 { background: #c084fc; color: #2e1065; }
+
+    .scrollbar-thin::-webkit-scrollbar { width: 5px; height: 5px; }
+    .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 9999px; }
+
+    @keyframes pulse-soft {
+      0%, 100% { opacity: 0.9; }
+      50% { opacity: 0.45; }
+    }
+    .animate-pulse-soft { animation: pulse-soft 2s ease-in-out infinite; }
+  </style>
+</head>
+<body class="flex flex-col h-screen w-screen overflow-hidden bg-[#0b101b] text-slate-100">
+
+  <!-- Top HUD -->
+  <header class="glass-panel z-20 flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b border-slate-800/80 shrink-0">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="flex items-center gap-2">
+        <div id="hud-phase-dot" class="w-3 h-3 rounded-full bg-amber-400 shadow-[0_0_10px_#fbbf24]"></div>
+        <span class="font-bold tracking-tight text-sm sm:text-base whitespace-nowrap">极简塔防</span>
+        <span id="hud-mode-badge" class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">有限模式 · 50天</span>
+        <span id="hud-chapter-badge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">晴朗平原</span>
+      </div>
+
+      <!-- Day & Cycle Bar -->
+      <div class="flex items-center gap-2 bg-slate-900/80 px-2.5 py-1 rounded-lg border border-slate-800">
+        <span id="hud-day" class="text-xs sm:text-sm font-bold text-amber-300 whitespace-nowrap">第 1 天</span>
+        <span id="hud-phase-label" class="text-[11px] font-medium text-slate-300 whitespace-nowrap">白天</span>
+        <div class="w-16 sm:w-28 h-2 bg-slate-800 rounded-full overflow-hidden">
+          <div id="hud-cycle-bar" class="h-full bg-gradient-to-r from-amber-300 via-orange-400 to-indigo-500 transition-all duration-150" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resources -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <div class="flex items-center gap-1.5 bg-slate-900/90 px-2.5 py-1 rounded-lg border border-amber-500/25" title="金币 (击杀与矿井产出)">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_#f59e0b]"></span>
+        <span id="hud-gold" class="font-bold text-xs sm:text-sm text-amber-300 tabular-nums">150</span>
+        <span id="hud-gold-rate" class="hidden md:inline text-[10px] text-amber-400/75 tabular-nums">+2/s</span>
+      </div>
+      <div class="flex items-center gap-1.5 bg-slate-900/90 px-2.5 py-1 rounded-lg border border-sky-400/25" title="水晶 (通关天亮与精英/Boss掉落)">
+        <span class="w-2.5 h-2.5 rotate-45 bg-sky-400 shadow-[0_0_8px_#38bdf8]"></span>
+        <span id="hud-crystal" class="font-bold text-xs sm:text-sm text-sky-300 tabular-nums">10</span>
+        <span id="hud-crystal-rate" class="hidden md:inline text-[10px] text-sky-400/75 tabular-nums"></span>
+      </div>
+      <div class="flex items-center gap-1.5 bg-slate-900/90 px-2.5 py-1 rounded-lg border border-rose-500/25" title="日光塔耐久">
+        <span class="text-rose-400 text-xs font-bold">♥</span>
+        <span id="hud-hp" class="font-bold text-xs sm:text-sm text-rose-300 tabular-nums">120/120</span>
+      </div>
+    </div>
+
+    <!-- Playback Controls -->
+    <div class="flex items-center gap-1.5 sm:gap-1.5">
+      <button id="btn-speed" class="min-h-[38px] sm:min-h-0 px-3 sm:px-2.5 py-1.5 sm:py-1 rounded-xl sm:rounded-lg text-sm sm:text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer" title="切换倍速 (快捷键 Q)">1x</button>
+      <button id="btn-pause" class="min-h-[38px] sm:min-h-0 px-3.5 sm:px-2.5 py-1.5 sm:py-1 rounded-xl sm:rounded-lg text-sm sm:text-xs font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 transition cursor-pointer" title="暂停/继续 (快捷键 空格)">暂停</button>
+      <button id="btn-sound" class="min-h-[38px] sm:min-h-0 px-3 sm:px-2 py-1.5 sm:py-1 rounded-xl sm:rounded-lg text-sm sm:text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition cursor-pointer" title="开关音效">音效开</button>
+      <button id="btn-help" class="min-h-[38px] min-w-[38px] sm:min-h-0 sm:min-w-0 px-3 sm:px-2 py-1.5 sm:py-1 rounded-xl sm:rounded-lg text-sm sm:text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition cursor-pointer" title="玩法说明">?</button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden relative">
+
+    <!-- Game Canvas Stage -->
+    <main id="canvas-stage" class="relative flex-1 min-h-0 min-w-0 flex items-center justify-center overflow-hidden bg-[#090d16]">
+      <canvas id="game-canvas" class="block touch-none cursor-grab"></canvas>
+
+      <!-- Floating Top-Left Mini Status -->
+      <div class="pointer-events-none absolute top-3 left-3 flex flex-col gap-1.5 z-10">
+        <div id="weather-banner" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900/80 border border-slate-700/70 backdrop-blur">
+          <span id="weather-icon">❄</span>
+          <span id="weather-text">极寒霜冻：未受热能塔庇护的炮塔攻速 -35%</span>
+        </div>
+        <div class="flex items-center gap-2 text-[11px] text-slate-400 bg-slate-900/70 px-2.5 py-1 rounded-lg border border-slate-800/80 backdrop-blur">
+          <span>击杀: <strong id="stat-kills" class="text-slate-200 tabular-nums">0</strong></span>
+          <span>·</span>
+          <span>最高天数: <strong id="stat-best-day" class="text-amber-300 tabular-nums">1</strong></span>
+          <span>·</span>
+          <span>自动挂机: <strong id="stat-idle-mode" class="text-emerald-400">运行中</strong></span>
+        </div>
+      </div>
+
+      <!-- Boss HP Bar (Top-Center, shown when Mini-Boss or Mega-Boss is active) -->
+      <div id="boss-hud" class="hidden pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 z-20 w-64 sm:w-80 glass-panel rounded-xl px-3 py-2 border border-fuchsia-500/45 shadow-lg shadow-fuchsia-950/50">
+        <div class="flex items-center justify-between text-[11px] font-bold mb-1">
+          <span id="boss-hud-name" class="text-fuchsia-300">大型首领 · 终焉巨兽</span>
+          <span id="boss-hud-hp" class="text-slate-200 tabular-nums">0 / 0</span>
+        </div>
+        <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+          <div id="boss-hud-bar" class="h-full bg-gradient-to-r from-fuchsia-500 via-pink-500 to-amber-400 transition-all duration-100" style="width: 100%"></div>
+        </div>
+      </div>
+
+      <!-- Bottom-Left Tactical Minimap -->
+      <div class="absolute bottom-3 left-3 z-10 glass-panel rounded-xl p-1.5 border border-slate-700/70 shadow-lg hidden sm:block">
+        <div class="flex items-center justify-between text-[10px] text-slate-400 px-1 mb-1">
+          <span>战术地图 (25×21)</span>
+          <span id="zoom-label" class="text-slate-300 tabular-nums">100%</span>
+        </div>
+        <canvas id="minimap-canvas" width="150" height="126" class="block rounded-lg bg-slate-950/90 cursor-pointer border border-slate-800"></canvas>
+      </div>
+
+      <!-- Bottom-Right Camera Controls -->
+      <div class="absolute bottom-3 right-3 z-10 flex items-center gap-1.5 sm:gap-1 glass-panel rounded-2xl sm:rounded-xl p-1.5 sm:p-1 border border-slate-700/70 shadow-lg">
+        <button id="btn-zoom-out" class="w-10 h-10 sm:w-8 sm:h-8 rounded-xl sm:rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-200 font-bold text-lg sm:text-sm transition cursor-pointer" title="缩小视角">-</button>
+        <button id="btn-cam-center" class="px-3 sm:px-2.5 h-10 sm:h-8 rounded-xl sm:rounded-lg bg-slate-800/90 hover:bg-slate-700 text-amber-300 font-semibold text-xs sm:text-[11px] transition cursor-pointer" title="视角回到日光塔 (快捷键 C)">回中</button>
+        <button id="btn-zoom-in" class="w-10 h-10 sm:w-8 sm:h-8 rounded-xl sm:rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-200 font-bold text-lg sm:text-sm transition cursor-pointer" title="放大视角">+</button>
+      </div>
+
+      <!-- Pull-up / Show Placement Dock Bar (shown when dock is hidden) -->
+      <div id="dock-pullup-bar" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-20 touch-none">
+        <button id="btn-show-dock" class="glass-panel px-5 py-2.5 sm:px-4 sm:py-2 rounded-full border border-amber-400/50 text-amber-300 font-bold text-sm sm:text-xs shadow-xl shadow-slate-950/70 flex items-center gap-2 hover:bg-slate-800/90 transition cursor-pointer">
+          <span class="w-6 h-1 rounded-full bg-amber-400/80 inline-block lg:hidden"></span>
+          <span class="lg:hidden">上滑或点击呼出面板</span>
+          <span class="hidden lg:inline">呼出放置面板 (Z)</span>
+        </button>
+      </div>
+
+      <!-- Toast Container -->
+      <div id="toast-container" class="pointer-events-none absolute bottom-14 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 z-30"></div>
+
+      <!-- Game Over Overlay -->
+      <div id="gameover-overlay" class="hidden absolute inset-0 z-30 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-panel max-w-sm w-full rounded-2xl p-6 text-center shadow-2xl border border-rose-500/30">
+          <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-rose-500/20 border border-rose-400/40 flex items-center justify-center text-rose-400 text-xl font-bold">✕</div>
+          <h2 class="text-xl font-extrabold text-white mb-1">日光塔已熄灭</h2>
+          <p id="gameover-summary" class="text-sm text-slate-300 mb-4">你坚守到了第 1 天，累计击杀 0 名敌人。</p>
+          <div class="bg-slate-900/80 rounded-xl p-3 mb-5 border border-slate-800 text-xs text-slate-300 space-y-1">
+            <div>永久科技与水晶已自动保留</div>
+            <div id="gameover-reward" class="text-sky-300 font-semibold">结算额外奖励：+0 水晶</div>
+          </div>
+          <button id="btn-restart" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition cursor-pointer shadow-lg shadow-amber-500/20">
+            重新开启新纪元
+          </button>
+        </div>
+      </div>
+
+      <!-- Victory Overlay (Finite Mode 50 Days Clear) -->
+      <div id="victory-overlay" class="hidden absolute inset-0 z-30 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-panel max-w-sm w-full rounded-2xl p-6 text-center shadow-2xl border border-amber-400/45">
+          <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-300 text-xl font-bold">★</div>
+          <h2 class="text-xl font-extrabold text-amber-300 mb-1">防线大捷 · 通关胜利！</h2>
+          <p id="victory-summary" class="text-sm text-slate-200 mb-4">你成功在有限模式下坚守满 50 天，迎来了最终黎明！</p>
+          <div class="bg-slate-900/80 rounded-xl p-3 mb-5 border border-slate-800 text-xs text-slate-300 space-y-1">
+            <div>永久科技与水晶已自动保留</div>
+            <div id="victory-reward" class="text-sky-300 font-semibold">通关额外奖励：+50 水晶</div>
+          </div>
+          <div class="space-y-2">
+            <button id="btn-victory-endless" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition cursor-pointer shadow-lg shadow-emerald-500/20">
+              转入无限模式继续挑战
+            </button>
+            <button id="btn-victory-restart" class="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs border border-slate-700 transition cursor-pointer">
+              开启新一局
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right Control Dock (Bottom on Mobile) -->
+    <aside id="control-dock" class="glass-panel z-20 w-full lg:w-80 xl:w-88 h-72 sm:h-76 lg:h-full border-t lg:border-t-0 lg:border-l border-slate-800/80 flex flex-col shrink-0 transition-all duration-200">
+      <!-- Mobile Swipe-Down Handle -->
+      <div id="dock-drag-handle" class="lg:hidden flex flex-col items-center justify-center py-2 cursor-pointer touch-none border-b border-slate-800/60 bg-slate-900/50 shrink-0" title="下滑或点击隐藏面板">
+        <div class="w-12 h-1.5 rounded-full bg-slate-500/80"></div>
+        <span class="text-[10px] text-slate-400 mt-0.5">下滑隐藏面板</span>
+      </div>
+      <!-- Tabs -->
+      <div id="dock-tabs" class="grid grid-cols-3 border-b border-slate-800/80 text-sm lg:text-xs font-bold shrink-0">
+        <button data-tab="build" class="tab-btn py-3 lg:py-2.5 text-center transition cursor-pointer text-amber-300 border-b-2 border-amber-400 bg-slate-800/40">建造炮塔</button>
+        <button data-tab="inspect" class="tab-btn py-3 lg:py-2.5 text-center transition cursor-pointer text-slate-400 hover:text-slate-200 border-b-2 border-transparent">详情进阶</button>
+        <button data-tab="tech" class="tab-btn py-3 lg:py-2.5 text-center transition cursor-pointer text-slate-400 hover:text-slate-200 border-b-2 border-transparent">放置科技</button>
+      </div>
+
+      <!-- Tab Panels -->
+      <div class="flex-1 overflow-y-auto scrollbar-thin p-3 min-h-0">
+
+        <!-- BUILD TAB -->
+        <div id="panel-build" class="space-y-2.5">
+          <div class="flex items-center justify-between text-[11px] text-slate-400">
+            <span>选建筑点空地建造 · 拖拽/WASD移动视角</span>
+            <button id="btn-cancel-build" class="text-amber-400 hover:text-amber-300 font-semibold hidden cursor-pointer">取消选择 (Esc)</button>
+          </div>
+          <div id="build-list" class="grid grid-cols-2 lg:grid-cols-1 gap-2"></div>
+        </div>
+
+        <!-- INSPECT TAB -->
+        <div id="panel-inspect" class="hidden space-y-3">
+          <div id="inspect-empty" class="text-center py-8 text-xs text-slate-400 space-y-2">
+            <div class="w-10 h-10 mx-auto rounded-xl bg-slate-800/80 border border-slate-700 flex items-center justify-center text-slate-400 text-base">◎</div>
+            <p>点击地图上的任意建筑（含中央日光塔与掩体）</p>
+            <p class="text-[11px] text-slate-500">查看属性、白→绿→蓝→紫进阶或拆除</p>
+          </div>
+          <div id="inspect-content" class="hidden space-y-3"></div>
+        </div>
+
+        <!-- TECH & CHAPTER TAB -->
+        <div id="panel-tech" class="hidden space-y-4">
+          <!-- Game Mode Selector -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xs font-bold text-slate-200 uppercase tracking-wider">游戏模式</h3>
+              <span class="text-[10px] text-emerald-400">随时切换</span>
+            </div>
+            <div id="mode-list" class="grid grid-cols-2 gap-1.5"></div>
+          </div>
+
+          <!-- Chapter Selector -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xs font-bold text-slate-200 uppercase tracking-wider">章节环境主题</h3>
+              <span class="text-[10px] text-slate-400">收益加成</span>
+            </div>
+            <div id="chapter-list" class="grid grid-cols-3 gap-1.5"></div>
+          </div>
+
+          <!-- Permanent Idle Tech -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xs font-bold text-slate-200 uppercase tracking-wider">永久研究所 (水晶)</h3>
+              <span class="text-[10px] text-sky-400">重置保留</span>
+            </div>
+            <div id="tech-list" class="space-y-2"></div>
+          </div>
+
+          <!-- Utility Actions -->
+          <div class="pt-2 border-t border-slate-800 flex items-center justify-between gap-2">
+            <label class="flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer">
+              <input id="toggle-dmg-num" type="checkbox" checked class="accent-amber-400 rounded cursor-pointer" />
+              <span>伤害飘字</span>
+            </label>
+            <div class="flex gap-1.5">
+              <button id="btn-save-now" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer">手动存档</button>
+              <button id="btn-reset-confirm-open" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-rose-950/60 hover:bg-rose-900/70 text-rose-300 border border-rose-800/60 cursor-pointer">重置本局</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+  </div>
+
+  <!-- Help Modal -->
+  <div id="help-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel max-w-md w-full rounded-2xl p-5 shadow-2xl border border-slate-700 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-white">极简塔防 · 玩法指南</h2>
+        <button id="btn-close-help" class="text-slate-400 hover:text-white text-sm font-bold px-2 py-1 cursor-pointer">✕</button>
+      </div>
+      <div class="text-xs text-slate-300 space-y-2 leading-relaxed">
+        <p><strong class="text-amber-300">1. 超大地图与自由视角：</strong>25×21 广阔战场，支持<strong>鼠标/触屏拖拽</strong>或 <strong>WASD/方向键</strong> 移动视角，滚轮缩放，点击左下角小地图可快速跳转，按 <strong>C</strong> 键居中。</p>
+        <p><strong class="text-slate-100">2. 装甲掩体防线：</strong>建造<strong>装甲掩体 (快捷键 7)</strong> 组成连体防线阻挡敌人并吸收伤害；蓝升紫可进阶为「荆棘反伤壁垒」或「电磁护盾掩体」。</p>
+        <p><strong class="text-fuchsia-300">3. 丰富怪种与双级 Boss：</strong>除了普通、疾行、重甲怪，还会遭遇<strong>分裂怪</strong>（死后分裂）与<strong>攻城重锤</strong>（高额破甲）；第 2 天起黑夜出现<strong>中小型精英 Boss</strong>，每 3 天黑夜降临可召唤随从的<strong>大型终焉 Boss</strong>！</p>
+        <p><strong class="text-emerald-300">4. 双游戏模式与放置科技：</strong>可在「放置科技」中切换<strong>有限模式（坚守 50 天通关胜利）</strong>与<strong>无限模式（无尽挑战）</strong>；建造黄金矿井与水晶矿自动挂机发育，支持 1x/2x/4x 倍速与离线收益。</p>
+        <p class="text-[11px] text-slate-400 pt-1">快捷键：1-8 选建筑 · Z 隐藏/呼出面板（移动端下滑隐藏、上滑呼出）· WASD 移视角 · C 回中 · 空格 暂停 · Q 倍速 · Esc 取消</p>
+      </div>
+      <button id="btn-help-ok" class="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition cursor-pointer">开始防守</button>
+    </div>
+  </div>
+
+  <!-- Reset Confirm Modal -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel max-w-xs w-full rounded-2xl p-5 shadow-2xl border border-slate-700 space-y-3 text-center">
+      <h3 class="text-sm font-bold text-white">确认重置当前战局？</h3>
+      <p class="text-xs text-slate-400">当前地图建筑与天数将重置为第 1 天，但你的<span class="text-sky-300 font-semibold">水晶与永久科技</span>会完整保留。</p>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button id="btn-reset-cancel" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold cursor-pointer">取消</button>
+        <button id="btn-reset-exec" class="py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold cursor-pointer">确认重置</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==================== CONSTANTS & DEFINITIONS ====================
+      const GRID_COLS = 25;
+      const GRID_ROWS = 21;
+      const CENTER_C = 12;
+      const CENTER_R = 10;
+      const TILE_SIZE = 52; // fixed world-space tile size in px
+      const WORLD_W = GRID_COLS * TILE_SIZE;
+      const WORLD_H = GRID_ROWS * TILE_SIZE;
+      const SAVE_KEY = 'minimalist_idle_td_v2';
+      const FINITE_TARGET_DAYS = 50;
+      const GAME_MODES = {
+        finite: { id: 'finite', name: '有限模式', badge: '有限模式 · 50天', desc: '坚守 50 天通关胜利' },
+        endless: { id: 'endless', name: '无限模式', badge: '无限模式', desc: '无尽波次极限生存' }
+      };
+
+      const TIER_NAMES = ['白', '绿', '蓝', '紫'];
+      const TIER_COLORS = ['#e2e8f0', '#4ade80', '#38bdf8', '#c084fc'];
+      const TIER_GLOW = ['rgba(226,232,240,0.45)', 'rgba(74,222,128,0.55)', 'rgba(56,189,248,0.6)', 'rgba(192,132,252,0.75)'];
+
+      const CHAPTERS = {
+        plain: {
+          id: 'plain',
+          name: '晴朗平原',
+          short: '晴朗',
+          desc: '标准气候，适合熟悉节奏与构筑。',
+          rewardMult: 1.0,
+          enemySpeedMult: 1.0,
+          coldEffect: false
+        },
+        frost: {
+          id: 'frost',
+          name: '极寒霜冻',
+          short: '极寒',
+          desc: '未受热能塔庇护的炮塔攻速 -35%，奖励 +35%。',
+          rewardMult: 1.35,
+          enemySpeedMult: 1.0,
+          coldEffect: true
+        },
+        gale: {
+          id: 'gale',
+          name: '狂风峡谷',
+          short: '狂风',
+          desc: '敌人移速 +30%，节奏更紧张，奖励 +45%。',
+          rewardMult: 1.45,
+          enemySpeedMult: 1.3,
+          coldEffect: false
+        }
+      };
+
+      // Tower Catalog (including Bunker/Wall)
+      const TOWER_DEFS = {
+        sun: {
+          id: 'sun',
+          name: '日光塔',
+          role: '核心基地',
+          shape: 'sun',
+          desc: '基地核心，提供基础金币产出与天亮冲击波。升级日光塔以解锁更高品质建筑。',
+          buildable: false,
+          tiers: [
+            { maxHp: 150, goldPerSec: 2.5, dmg: 16, range: 2.6, rate: 1.0, upGold: 90, upCrystal: 0 },
+            { maxHp: 280, goldPerSec: 6, dmg: 30, range: 3.0, rate: 1.35, upGold: 260, upCrystal: 6 },
+            { maxHp: 460, goldPerSec: 12, dmg: 52, range: 3.4, rate: 1.75, upGold: 620, upCrystal: 18 },
+            { maxHp: 760, goldPerSec: 24, dmg: 88, range: 4.0, rate: 2.25, upGold: 0, upCrystal: 0 }
+          ]
+        },
+        arrow: {
+          id: 'arrow',
+          name: '箭塔',
+          role: '高速单体',
+          shape: 'triangle',
+          key: '1',
+          costGold: 30,
+          desc: '廉价高效，堆叠数量产生质变。',
+          buildable: true,
+          tiers: [
+            { dmg: 12, range: 3.0, rate: 1.5, maxHp: 60, upGold: 45, upCrystal: 0 },
+            { dmg: 22, range: 3.4, rate: 2.0, maxHp: 90, upGold: 115, upCrystal: 2 },
+            { dmg: 38, range: 3.8, rate: 2.6, maxHp: 135, upGold: 260, upCrystal: 7 },
+            { dmg: 60, range: 4.2, rate: 3.4, maxHp: 200, upGold: 0, upCrystal: 0 }
+          ],
+          branches: [
+            { id: 'rapid', name: '疾风连射塔', desc: '射速飙升 +95%，化身极速机枪', dmgMult: 0.9, rateMult: 1.95, multi: 1 },
+            { id: 'multi', name: '多重箭塔', desc: '每次齐射 3 支箭矢，清群神技', dmgMult: 0.85, rateMult: 1.05, multi: 3 }
+          ]
+        },
+        frost: {
+          id: 'frost',
+          name: '冰晶塔',
+          role: '范围减速',
+          shape: 'diamond',
+          key: '2',
+          costGold: 50,
+          desc: '释放寒冰脉冲，减速范围内所有敌人。',
+          buildable: true,
+          tiers: [
+            { dmg: 7, range: 2.6, rate: 0.9, slow: 0.30, maxHp: 70, upGold: 65, upCrystal: 0 },
+            { dmg: 13, range: 2.9, rate: 1.1, slow: 0.40, maxHp: 105, upGold: 150, upCrystal: 3 },
+            { dmg: 24, range: 3.3, rate: 1.35, slow: 0.50, maxHp: 155, upGold: 310, upCrystal: 8 },
+            { dmg: 38, range: 3.7, rate: 1.6, slow: 0.60, maxHp: 220, upGold: 0, upCrystal: 0 }
+          ],
+          branches: [
+            { id: 'blizzard', name: '极寒领域', desc: '超大范围强减速 (68%) 并持续冻伤', rangeMult: 1.32, slowBonus: 0.08, dmgMult: 1.15 },
+            { id: 'shatter', name: '碎冰穿刺塔', desc: '对减速敌人造成 2.2 倍暴击伤害', rangeMult: 1.05, slowBonus: 0, dmgMult: 2.2 }
+          ]
+        },
+        cannon: {
+          id: 'cannon',
+          name: '爆裂炮',
+          role: '群体溅射',
+          shape: 'square',
+          key: '3',
+          costGold: 65,
+          desc: '发射重型炮弹，对密集兽潮造成范围爆炸。',
+          buildable: true,
+          tiers: [
+            { dmg: 24, range: 2.9, rate: 0.62, splash: 1.2, maxHp: 85, upGold: 80, upCrystal: 0 },
+            { dmg: 44, range: 3.2, rate: 0.72, splash: 1.35, maxHp: 125, upGold: 185, upCrystal: 3 },
+            { dmg: 78, range: 3.6, rate: 0.85, splash: 1.55, maxHp: 185, upGold: 370, upCrystal: 9 },
+            { dmg: 125, range: 4.0, rate: 1.0, splash: 1.8, maxHp: 255, upGold: 0, upCrystal: 0 }
+          ],
+          branches: [
+            { id: 'quake', name: '震荡重炮', desc: '爆炸附带 0.65s 眩晕与击退', dmgMult: 1.25, splashMult: 1.2, stun: 0.65 },
+            { id: 'cluster', name: '集束爆裂炮', desc: '命中后强力爆裂，更大范围清场', dmgMult: 1.55, splashMult: 1.35, stun: 0 }
+          ]
+        },
+        laser: {
+          id: 'laser',
+          name: '棱镜塔',
+          role: '穿透高伤',
+          shape: 'hexagon',
+          key: '4',
+          costGold: 85,
+          desc: '锁定目标发射高能射线，专克精英与 Boss。',
+          buildable: true,
+          tiers: [
+            { dmg: 28, range: 3.5, rate: 1.15, maxHp: 65, upGold: 100, upCrystal: 0 },
+            { dmg: 54, range: 3.9, rate: 1.35, maxHp: 100, upGold: 220, upCrystal: 4 },
+            { dmg: 96, range: 4.3, rate: 1.6, maxHp: 150, upGold: 420, upCrystal: 10 },
+            { dmg: 160, range: 4.8, rate: 1.9, maxHp: 220, upGold: 0, upCrystal: 0 }
+          ],
+          branches: [
+            { id: 'focus', name: '聚能射线塔', desc: '单体伤害 +85%，瞬融大型首领', dmgMult: 1.85, chain: 1 },
+            { id: 'chain', name: '折射链光塔', desc: '射线同时折射 3 个目标', dmgMult: 0.95, chain: 3 }
+          ]
+        },
+        mine: {
+          id: 'mine',
+          name: '黄金矿井',
+          role: '金币产出',
+          shape: 'pentagon',
+          key: '5',
+          costGold: 40,
+          desc: '持续自动开采金币，放置发育的核心经济建筑。',
+          buildable: true,
+          tiers: [
+            { goldPerSec: 3.6, crystalPerSec: 0, range: 0, maxHp: 65, upGold: 60, upCrystal: 0 },
+            { goldPerSec: 9.0, crystalPerSec: 0, range: 0, maxHp: 100, upGold: 160, upCrystal: 2 },
+            { goldPerSec: 18.0, crystalPerSec: 0, range: 0, maxHp: 150, upGold: 340, upCrystal: 6 },
+            { goldPerSec: 36.0, crystalPerSec: 0, range: 0, maxHp: 210, upGold: 0, upCrystal: 0 }
+          ],
+          branches: [
+            { id: 'mint', name: '黄金冶炼厂', desc: '金币产出翻倍 (+100%)', goldMult: 2.0, crystalBonus: 0 },
+            { id: 'fortmine', name: '重装采金堡', desc: '金币产出 +55% 且耐久翻倍并每秒自愈', goldMult: 1.55, hpMult: 2.0, regenBonus: 10 }
+          ]
+        },
+        crystalMine: {
+          id: 'crystalMine',
+          name: '水晶矿',
+          role: '水晶产出',
+          shape: 'crystal',
+          key: '8',
+          costGold: 60,
+          desc: '自动萃取水晶，产能为金矿的 1/3，造价高出 1/2。',
+          buildable: true,
+          tiers: [
+            { goldPerSec: 0, crystalPerSec: 1.2, range: 0, maxHp: 70, upGold: 90, upCrystal: 0 },
+            { goldPerSec: 0, crystalPerSec: 3.0, range: 0, maxHp: 110, upGold: 240, upCrystal: 3 },
+            { goldPerSec: 0, crystalPerSec: 6.0, range: 0, maxHp: 165, upGold: 510, upCrystal: 9 },
+            { goldPerSec: 0, crystalPerSec: 12.0, range: 0, maxHp: 230, upGold: 0, upCrystal: 0 }
+          ],
+          branches: [
+            { id: 'extractor', name: '棱晶聚变炉', desc: '水晶产出翻倍 (+100%)', crystalMult: 2.0 },
+            { id: 'resonance', name: '星辉共鸣矿', desc: '水晶产出 +50% 并获得每秒自愈护盾', crystalMult: 1.5, hpMult: 1.5, regenBonus: 10 }
+          ]
+        },
+        thermal: {
+          id: 'thermal',
+          name: '热能塔',
+          role: '光环增益',
+          shape: 'ring',
+          key: '6',
+          costGold: 60,
+          desc: '提升周围 8 格炮塔攻速，并抵御极寒霜冻减速。',
+          buildable: true,
+          tiers: [
+            { auraRate: 0.20, range: 1.6, maxHp: 85, upGold: 80, upCrystal: 0 },
+            { auraRate: 0.35, range: 1.6, maxHp: 125, upGold: 175, upCrystal: 3 },
+            { auraRate: 0.50, range: 1.8, maxHp: 180, upGold: 350, upCrystal: 8 },
+            { auraRate: 0.70, range: 2.2, maxHp: 250, upGold: 0, upCrystal: 0 }
+          ],
+          branches: [
+            { id: 'overclock', name: '超频核心', desc: '周围炮塔攻速额外 +35% 且暴击率 +15%', auraBonus: 0.35, critAura: 0.15 },
+            { id: 'aegis', name: '再生熔炉', desc: '持续修复周围炮塔/掩体耐久并灼烧近身敌人', auraBonus: 0.15, healAura: 8 }
+          ]
+        },
+        wall: {
+          id: 'wall',
+          name: '装甲掩体',
+          role: '重装壁垒',
+          shape: 'bunker',
+          key: '7',
+          costGold: 20,
+          desc: '高耐久几何掩体，自动与相邻掩体连成防线，替后排吸收火力。',
+          buildable: true,
+          tiers: [
+            { maxHp: 240, armor: 0.12, reflect: 0, regen: 1.5, range: 0, upGold: 35, upCrystal: 0 },
+            { maxHp: 440, armor: 0.22, reflect: 0.10, regen: 3.5, range: 0, upGold: 95, upCrystal: 2 },
+            { maxHp: 780, armor: 0.32, reflect: 0.20, regen: 7.0, range: 0, upGold: 210, upCrystal: 5 },
+            { maxHp: 1350, armor: 0.42, reflect: 0.30, regen: 12.0, range: 0, upGold: 0, upCrystal: 0 }
+          ],
+          branches: [
+            { id: 'thorns', name: '荆棘壁垒', desc: '反弹 65% 近战伤害并额外提升 30% 耐久', hpMult: 1.3, reflectBonus: 0.35, slowOnHit: 0 },
+            { id: 'shield', name: '电磁护盾掩体', desc: '每秒高速自愈 (+28/s) 并使攻击者减速 45%', hpMult: 1.1, reflectBonus: 0, regenBonus: 28, slowOnHit: 0.45 }
+          ]
+        }
+      };
+
+      const TECH_DEFS = [
+        { id: 'atk', name: '火力增幅', desc: '所有炮塔伤害 +12% / 级', baseCost: 5, costStep: 4, maxLv: 15 },
+        { id: 'gold', name: '炼金效率', desc: '击杀与矿井金币 +15% / 级', baseCost: 5, costStep: 4, maxLv: 15 },
+        { id: 'crit', name: '精准暴击', desc: '全局暴击率 +5% / 级 (2倍伤)', baseCost: 6, costStep: 5, maxLv: 10 },
+        { id: 'startGold', name: '开局资金', desc: '新局初始金币 +40 / 级', baseCost: 4, costStep: 4, maxLv: 10 },
+        { id: 'sunHp', name: '堡垒加固', desc: '日光塔与掩体耐久 +20% / 级', baseCost: 4, costStep: 3, maxLv: 10 }
+      ];
+
+      // ==================== AUDIO SYNTHESIZER ====================
+      const Sound = {
+        ctx: null,
+        enabled: true,
+        lastPlay: {},
+        init() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+        },
+        play(type) {
+          if (!this.enabled) return;
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          if (this.lastPlay[type] && now - this.lastPlay[type] < 0.045) return;
+          this.lastPlay[type] = now;
+
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          if (type === 'shoot') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(220, now + 0.06);
+            gain.gain.setValueAtTime(0.045, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+            osc.start(now);
+            osc.stop(now + 0.065);
+          } else if (type === 'cannon') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(140, now);
+            osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
+            gain.gain.setValueAtTime(0.085, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+            osc.start(now);
+            osc.stop(now + 0.16);
+          } else if (type === 'laser') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(760, now);
+            osc.frequency.exponentialRampToValueAtTime(420, now + 0.08);
+            gain.gain.setValueAtTime(0.03, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+            osc.start(now);
+            osc.stop(now + 0.09);
+          } else if (type === 'frost') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(980, now);
+            osc.frequency.exponentialRampToValueAtTime(640, now + 0.09);
+            gain.gain.setValueAtTime(0.028, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
+            osc.start(now);
+            osc.stop(now + 0.1);
+          } else if (type === 'build') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(340, now);
+            osc.frequency.exponentialRampToValueAtTime(620, now + 0.09);
+            gain.gain.setValueAtTime(0.075, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+            osc.start(now);
+            osc.stop(now + 0.11);
+          } else if (type === 'upgrade') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(440, now);
+            osc.frequency.setValueAtTime(554, now + 0.06);
+            osc.frequency.setValueAtTime(659, now + 0.12);
+            gain.gain.setValueAtTime(0.075, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+            osc.start(now);
+            osc.stop(now + 0.23);
+          } else if (type === 'boss') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(110, now);
+            osc.frequency.linearRampToValueAtTime(65, now + 0.35);
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+            osc.start(now);
+            osc.stop(now + 0.42);
+          } else if (type === 'dawn') {
+            [440, 554.37, 659.25, 880].forEach((freq, idx) => {
+              const o = this.ctx.createOscillator();
+              const g = this.ctx.createGain();
+              o.type = 'sine';
+              o.frequency.setValueAtTime(freq, now + idx * 0.05);
+              g.gain.setValueAtTime(0.048, now + idx * 0.05);
+              g.gain.exponentialRampToValueAtTime(0.001, now + 0.55 + idx * 0.05);
+              o.connect(g);
+              g.connect(this.ctx.destination);
+              o.start(now + idx * 0.05);
+              o.stop(now + 0.6 + idx * 0.05);
+            });
+          }
+        }
+      };
+
+      // ==================== CAMERA & INPUT STATE ====================
+      const camera = {
+        x: (CENTER_C + 0.5) * TILE_SIZE,
+        y: (CENTER_R + 0.5) * TILE_SIZE,
+        zoom: 0.92,
+        minZoom: 0.48,
+        maxZoom: 1.65
+      };
+
+      const keysHeld = new Set();
+      let isDragging = false;
+      let dragMoved = false;
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let camStartX = 0;
+      let camStartY = 0;
+
+      // ==================== GAME STATE ====================
+      const state = {
+        gold: 150,
+        crystal: 10,
+        day: 1,
+        bestDay: 1,
+        dayTime: 0,
+        dayDuration: 38,
+        kills: 0,
+        mode: 'finite',
+        chapter: 'plain',
+        speed: 1,
+        paused: false,
+        gameOver: false,
+        victory: false,
+        showDmgNum: true,
+        activeTab: 'build',
+        dockHidden: false,
+        buildType: null,
+        selectedCell: null,
+        hoverCell: null,
+        towers: new Map(),
+        enemies: [],
+        projectiles: [],
+        beams: [],
+        particles: [],
+        floatTexts: [],
+        dawnWave: null,
+        spawnAccum: 0,
+        miniBossSpawnedToday: false,
+        megaBossSpawnedToday: false,
+        tech: { atk: 0, gold: 0, crit: 0, startGold: 0, sunHp: 0 },
+        lastSaveTime: Date.now()
+      };
+
+      let nextEntityId = 1;
+      let animFrameId = null;
+      let lastFrameTs = 0;
+
+      // Canvas refs
+      const canvas = document.getElementById('game-canvas');
+      const ctx = canvas.getContext('2d');
+      const minimapCanvas = document.getElementById('minimap-canvas');
+      const mctx = minimapCanvas.getContext('2d');
+      const stageEl = document.getElementById('canvas-stage');
+      let canvasW = 640;
+      let canvasH = 520;
+
+      // ==================== COORDINATE HELPERS ====================
+      function cellKey(c, r) { return c + ',' + r; }
+      function getSunTower() { return state.towers.get(cellKey(CENTER_C, CENTER_R)); }
+      function getTechMult(id, step) { return 1 + (state.tech[id] || 0) * step; }
+      function fmtNum(n) {
+        if (n >= 1000000) return (n / 1000000).toFixed(2) + 'M';
+        if (n >= 10000) return (n / 1000).toFixed(1) + 'K';
+        return Math.floor(n).toString();
+      }
+      function cellWorldCenter(c, r) {
+        return { x: (c + 0.5) * TILE_SIZE, y: (r + 0.5) * TILE_SIZE };
+      }
+      function screenToWorld(sx, sy) {
+        return {
+          x: (sx - canvasW / 2) / camera.zoom + camera.x,
+          y: (sy - canvasH / 2) / camera.zoom + camera.y
+        };
+      }
+      function worldToCell(wx, wy) {
+        const c = Math.floor(wx / TILE_SIZE);
+        const r = Math.floor(wy / TILE_SIZE);
+        if (c < 0 || c >= GRID_COLS || r < 0 || r >= GRID_ROWS) return null;
+        return { c, r };
+      }
+      function clampCamera() {
+        const margin = TILE_SIZE * 2.5;
+        camera.x = Math.max(-margin, Math.min(WORLD_W + margin, camera.x));
+        camera.y = Math.max(-margin, Math.min(WORLD_H + margin, camera.y));
+        camera.zoom = Math.max(camera.minZoom, Math.min(camera.maxZoom, camera.zoom));
+        const zl = document.getElementById('zoom-label');
+        if (zl) zl.textContent = Math.round(camera.zoom * 100) + '%';
+      }
+      function centerCamera() {
+        camera.x = (CENTER_C + 0.5) * TILE_SIZE;
+        camera.y = (CENTER_R + 0.5) * TILE_SIZE;
+        clampCamera();
+      }
+
+      function showToast(msg, tone = 'info') {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        const colors = {
+          info: 'bg-slate-900/90 text-slate-100 border-slate-700',
+          warn: 'bg-amber-950/90 text-amber-200 border-amber-500/50',
+          good: 'bg-emerald-950/90 text-emerald-200 border-emerald-500/50',
+          purple: 'bg-fuchsia-950/90 text-fuchsia-200 border-fuchsia-500/50'
+        };
+        el.className = `px-3 py-1.5 rounded-xl text-xs font-semibold border shadow-lg backdrop-blur transition-all duration-300 ${colors[tone] || colors.info}`;
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(-6px)';
+          setTimeout(() => el.remove(), 300);
+        }, 2300);
+      }
+
+      // ==================== TOWER STATS & AURAS ====================
+      function getTowerAuraBonus(tower) {
+        let rateBonus = 0;
+        let critBonus = 0;
+        let healPerSec = 0;
+        let warmed = false;
+        state.towers.forEach((other) => {
+          if (other.type !== 'thermal') return;
+          const dist = Math.hypot(other.c - tower.c, other.r - tower.r);
+          const def = TOWER_DEFS.thermal.tiers[other.tier];
+          if (dist <= def.range + 0.15) {
+            warmed = true;
+            let aura = def.auraRate;
+            if (other.branch === 'overclock') {
+              aura += 0.35;
+              critBonus = Math.max(critBonus, 0.15);
+            } else if (other.branch === 'aegis') {
+              aura += 0.15;
+              healPerSec = Math.max(healPerSec, 8);
+            }
+            rateBonus = Math.max(rateBonus, aura);
+          }
+        });
+        const chap = CHAPTERS[state.chapter];
+        const chilled = chap.coldEffect && !warmed && tower.type !== 'thermal' && tower.type !== 'sun' && tower.type !== 'wall';
+        return { rateBonus, critBonus, healPerSec, warmed, chilled };
+      }
+
+      function computeTowerStats(tower) {
+        const def = TOWER_DEFS[tower.type];
+        const base = def.tiers[tower.tier];
+        const atkMult = getTechMult('atk', 0.12);
+        const goldMult = getTechMult('gold', 0.15);
+        const hpBoost = (tower.type === 'sun' || tower.type === 'wall') ? getTechMult('sunHp', 0.20) : 1;
+        const aura = getTowerAuraBonus(tower);
+
+        let dmg = (base.dmg || 0) * atkMult;
+        let rate = (base.rate || 0) * (1 + aura.rateBonus) * (aura.chilled ? 0.65 : 1.0);
+        let range = base.range || 0;
+        let splash = base.splash || 0;
+        let slow = base.slow || 0;
+        let multi = 1;
+        let chain = 1;
+        let stun = 0;
+        let goldPerSec = (base.goldPerSec || 0) * goldMult;
+        let crystalPerSec = base.crystalPerSec || 0;
+        let maxHp = base.maxHp * hpBoost;
+        let armor = base.armor || 0;
+        let reflect = base.reflect || 0;
+        let regen = base.regen || 0;
+        let slowOnHit = 0;
+
+        if (tower.tier === 3 && tower.branch && def.branches) {
+          const br = def.branches.find((b) => b.id === tower.branch);
+          if (br) {
+            if (br.dmgMult) dmg *= br.dmgMult;
+            if (br.rateMult) rate *= br.rateMult;
+            if (br.rangeMult) range *= br.rangeMult;
+            if (br.splashMult) splash *= br.splashMult;
+            if (br.slowBonus) slow += br.slowBonus;
+            if (br.multi) multi = br.multi;
+            if (br.chain) chain = br.chain;
+            if (br.stun) stun = br.stun;
+            if (br.goldMult) goldPerSec *= br.goldMult;
+            if (br.crystalMult) crystalPerSec *= br.crystalMult;
+            if (br.crystalBonus) crystalPerSec += br.crystalBonus;
+            if (br.hpMult) maxHp *= br.hpMult;
+            if (br.reflectBonus) reflect += br.reflectBonus;
+            if (br.regenBonus) regen += br.regenBonus;
+            if (br.slowOnHit) slowOnHit = br.slowOnHit;
+          }
+        }
+
+        const critChance = Math.min(0.85, (state.tech.crit || 0) * 0.05 + aura.critBonus);
+        return { dmg, rate, range, splash, slow, multi, chain, stun, goldPerSec, crystalPerSec, maxHp, armor, reflect, regen, slowOnHit, critChance, aura };
+      }
+
+      function getPassiveRates() {
+        let gps = 0;
+        let cps = 0;
+        state.towers.forEach((t) => {
+          const st = computeTowerStats(t);
+          gps += st.goldPerSec;
+          cps += st.crystalPerSec;
+        });
+        return { gps, cps };
+      }
+
+      // ==================== INITIALIZATION & SAVE/LOAD ====================
+      function initFreshRun(keepMeta = true) {
+        state.towers.clear();
+        state.enemies = [];
+        state.projectiles = [];
+        state.beams = [];
+        state.particles = [];
+        state.floatTexts = [];
+        state.dawnWave = null;
+        state.day = 1;
+        state.dayTime = 0;
+        state.kills = 0;
+        state.spawnAccum = 0;
+        state.miniBossSpawnedToday = false;
+        state.megaBossSpawnedToday = false;
+        state.gameOver = false;
+        state.victory = false;
+        state.paused = false;
+        state.buildType = null;
+        state.selectedCell = { c: CENTER_C, r: CENTER_R };
+
+        if (!keepMeta) {
+          state.crystal = 10;
+          state.bestDay = 1;
+          state.tech = { atk: 0, gold: 0, crit: 0, startGold: 0, sunHp: 0 };
+        }
+        state.gold = 150 + (state.tech.startGold || 0) * 40;
+
+        // Place central Sun Tower
+        const sunMaxHp = TOWER_DEFS.sun.tiers[0].maxHp * getTechMult('sunHp', 0.20);
+        state.towers.set(cellKey(CENTER_C, CENTER_R), {
+          id: nextEntityId++,
+          type: 'sun',
+          c: CENTER_C,
+          r: CENTER_R,
+          tier: 0,
+          branch: null,
+          hp: sunMaxHp,
+          cooldown: 0,
+          angle: 0,
+          totalDmg: 0,
+          investedGold: 0
+        });
+
+        // Starter Arrow Tower + 3 Starter Armored Cover Walls so player sees bunker connections immediately
+        state.towers.set(cellKey(CENTER_C - 1, CENTER_R), {
+          id: nextEntityId++,
+          type: 'arrow',
+          c: CENTER_C - 1,
+          r: CENTER_R,
+          tier: 0,
+          branch: null,
+          hp: TOWER_DEFS.arrow.tiers[0].maxHp,
+          cooldown: 0,
+          angle: Math.PI,
+          totalDmg: 0,
+          investedGold: 30
+        });
+
+        const wallMaxHp = TOWER_DEFS.wall.tiers[0].maxHp * getTechMult('sunHp', 0.20);
+        [[CENTER_C - 2, CENTER_R - 1], [CENTER_C - 2, CENTER_R], [CENTER_C - 2, CENTER_R + 1]].forEach(([wc, wr]) => {
+          state.towers.set(cellKey(wc, wr), {
+            id: nextEntityId++,
+            type: 'wall',
+            c: wc,
+            r: wr,
+            tier: 0,
+            branch: null,
+            hp: wallMaxHp,
+            cooldown: 0,
+            angle: 0,
+            totalDmg: 0,
+            investedGold: 20
+          });
+        });
+
+        centerCamera();
+        document.getElementById('gameover-overlay').classList.add('hidden');
+        document.getElementById('victory-overlay').classList.add('hidden');
+        updateAllUI();
+      }
+
+      function saveGame(silent = true) {
+        try {
+          const payload = {
+            gold: state.gold,
+            crystal: state.crystal,
+            day: state.day,
+            bestDay: state.bestDay,
+            dayTime: state.dayTime,
+            kills: state.kills,
+            mode: state.mode,
+            chapter: state.chapter,
+            tech: state.tech,
+            towers: Array.from(state.towers.values()).map((t) => ({
+              type: t.type, c: t.c, r: t.r, tier: t.tier, branch: t.branch, hp: t.hp, totalDmg: t.totalDmg, investedGold: t.investedGold
+            })),
+            savedAt: Date.now()
+          };
+          localStorage.setItem(SAVE_KEY, JSON.stringify(payload));
+          state.lastSaveTime = Date.now();
+          if (!silent) showToast('进度已保存', 'good');
+        } catch (e) {
+          // Ignore sandbox storage restrictions
+        }
+      }
+
+      function loadGame() {
+        try {
+          const raw = localStorage.getItem(SAVE_KEY);
+          if (!raw) return false;
+          const data = JSON.parse(raw);
+          if (!data || !Array.isArray(data.towers) || data.towers.length === 0) return false;
+
+          state.gold = Number.isFinite(data.gold) ? data.gold : 150;
+          state.crystal = Number.isFinite(data.crystal) ? data.crystal : 10;
+          state.day = Math.max(1, Math.floor(data.day || 1));
+          state.bestDay = Math.max(state.day, Math.floor(data.bestDay || 1));
+          state.dayTime = Number.isFinite(data.dayTime) ? data.dayTime : 0;
+          state.kills = Math.max(0, Math.floor(data.kills || 0));
+          state.mode = GAME_MODES[data.mode] ? data.mode : 'finite';
+          state.chapter = CHAPTERS[data.chapter] ? data.chapter : 'plain';
+          state.tech = Object.assign({ atk: 0, gold: 0, crit: 0, startGold: 0, sunHp: 0 }, data.tech || {});
+
+          state.towers.clear();
+          data.towers.forEach((t) => {
+            if (!TOWER_DEFS[t.type]) return;
+            state.towers.set(cellKey(t.c, t.r), {
+              id: nextEntityId++,
+              type: t.type,
+              c: t.c,
+              r: t.r,
+              tier: Math.min(3, Math.max(0, t.tier || 0)),
+              branch: t.branch || null,
+              hp: Math.max(1, t.hp || 60),
+              cooldown: 0,
+              angle: 0,
+              totalDmg: t.totalDmg || 0,
+              investedGold: t.investedGold || 0
+            });
+          });
+          if (!getSunTower()) return false;
+
+          if (data.savedAt) {
+            const elapsedSec = Math.min(14400, Math.max(0, (Date.now() - data.savedAt) / 1000));
+            if (elapsedSec >= 15) {
+              const rates = getPassiveRates();
+              const offGold = Math.floor(rates.gps * elapsedSec * 0.5);
+              const offCrystal = Math.floor(rates.cps * elapsedSec * 0.5);
+              if (offGold > 0 || offCrystal > 0) {
+                state.gold += offGold;
+                state.crystal += offCrystal;
+                const mins = Math.max(1, Math.floor(elapsedSec / 60));
+                showToast(`离线挂机 ${mins} 分钟：+${fmtNum(offGold)} 金币${offCrystal > 0 ? ` +${offCrystal} 水晶` : ''}`, 'good');
+              }
+            }
+          }
+          state.selectedCell = { c: CENTER_C, r: CENTER_R };
+          centerCamera();
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      // ==================== ENEMY SPAWNING & DAY CYCLE ====================
+      function getDayPhase() {
+        const ratio = state.dayTime / state.dayDuration;
+        if (ratio < 0.35) return { id: 'day', label: '白天', color: '#fbbf24', spawnRate: 0.65 };
+        if (ratio < 0.68) return { id: 'dusk', label: '傍晚', color: '#fb923c', spawnRate: 1.35 };
+        return { id: 'night', label: '黑夜', color: '#818cf8', spawnRate: 2.35 };
+      }
+
+      function spawnEnemy(kind = 'normal', customPos = null) {
+        let x, y;
+        if (customPos) {
+          x = customPos.x;
+          y = customPos.y;
+        } else {
+          const side = Math.floor(Math.random() * 4);
+          const margin = TILE_SIZE * 0.6;
+          if (side === 0) { x = Math.random() * WORLD_W; y = -margin; }
+          else if (side === 1) { x = WORLD_W + margin; y = Math.random() * WORLD_H; }
+          else if (side === 2) { x = Math.random() * WORLD_W; y = WORLD_H + margin; }
+          else { x = -margin; y = Math.random() * WORLD_H; }
+        }
+
+        const d = state.day;
+        const chap = CHAPTERS[state.chapter];
+        const hpScale = Math.pow(1.25, d - 1) * (1 + (d - 1) * 0.14);
+
+        let hp = 52 * hpScale;
+        let speed = (0.95 + Math.min(0.55, d * 0.03)) * chap.enemySpeedMult; // tiles/sec
+        let dmg = 5 + d * 1.4;
+        let wallMult = 1.0;
+        let radius = 0.22;
+        let goldReward = Math.round((5 + d * 1.6) * chap.rewardMult * getTechMult('gold', 0.15));
+        let crystalReward = 0;
+        let shape = 'circle';
+        let color = '#f43f5e';
+        let label = '普通体';
+        let summonTimer = 0;
+
+        if (kind === 'fast') {
+          hp *= 0.62;
+          speed *= 1.52;
+          radius = 0.18;
+          shape = 'triangle';
+          color = '#fb923c';
+          goldReward = Math.round(goldReward * 1.15);
+          label = '疾行体';
+        } else if (kind === 'mini') {
+          hp *= 0.42;
+          speed *= 1.6;
+          dmg *= 0.65;
+          radius = 0.14;
+          shape = 'diamond';
+          color = '#22d3ee';
+          goldReward = Math.max(2, Math.round(goldReward * 0.45));
+          label = '分裂子体';
+        } else if (kind === 'tank') {
+          hp *= 2.6;
+          speed *= 0.68;
+          dmg *= 1.6;
+          radius = 0.30;
+          shape = 'square';
+          color = '#e11d48';
+          goldReward = Math.round(goldReward * 2.1);
+          label = '重甲体';
+        } else if (kind === 'splitter') {
+          hp *= 1.55;
+          speed *= 0.92;
+          radius = 0.26;
+          shape = 'diamond';
+          color = '#06b6d4';
+          goldReward = Math.round(goldReward * 1.6);
+          label = '分裂母体';
+        } else if (kind === 'siege') {
+          hp *= 2.1;
+          speed *= 0.78;
+          dmg *= 1.4;
+          wallMult = 2.3;
+          radius = 0.29;
+          shape = 'pentagon';
+          color = '#f59e0b';
+          goldReward = Math.round(goldReward * 2.3);
+          label = '攻城重锤';
+        } else if (kind === 'miniboss') {
+          hp *= 7.5;
+          speed *= 0.72;
+          dmg *= 2.4;
+          wallMult = 1.4;
+          radius = 0.56;
+          shape = 'octagon';
+          color = '#c026d3';
+          goldReward = Math.round(goldReward * 5.5);
+          crystalReward = Math.max(2, Math.round((1.5 + d * 0.45) * chap.rewardMult));
+          label = '精英领主 (中型Boss)';
+        } else if (kind === 'megaboss') {
+          hp *= 22.0;
+          speed *= 0.50;
+          dmg *= 4.2;
+          wallMult = 1.8;
+          radius = 0.94;
+          shape = 'megacore';
+          color = '#ec4899';
+          goldReward = Math.round(goldReward * 14);
+          crystalReward = Math.max(5, Math.round((4 + d * 1.1) * chap.rewardMult));
+          label = '终焉巨兽 (大型Boss)';
+          summonTimer = 5.5;
+        }
+
+        state.enemies.push({
+          id: nextEntityId++,
+          kind,
+          label,
+          x,
+          y,
+          hp,
+          maxHp: hp,
+          speed,
+          dmg,
+          wallMult,
+          radius,
+          goldReward,
+          crystalReward,
+          shape,
+          color,
+          slowTimer: 0,
+          slowFactor: 0,
+          stunTimer: 0,
+          atkTimer: 0,
+          hitFlash: 0,
+          summonTimer
+        });
+      }
+
+      function triggerDawn() {
+        const sun = getSunTower();
+        if (!sun) return;
+        Sound.play('dawn');
+
+        const center = cellWorldCenter(CENTER_C, CENTER_R);
+        state.dawnWave = { x: center.x, y: center.y, radius: TILE_SIZE * 0.5, maxRadius: Math.hypot(WORLD_W, WORLD_H) * 0.65, alpha: 1 };
+
+        let bonusGold = 0;
+        state.enemies.forEach((e) => {
+          bonusGold += Math.ceil(e.goldReward * 0.5);
+          spawnParticles(e.x, e.y, '#fbbf24', 5);
+        });
+        state.enemies = [];
+
+        const chap = CHAPTERS[state.chapter];
+        const dayCrystal = Math.max(1, Math.round((2 + state.day * 0.75) * chap.rewardMult));
+        const dayGold = Math.round((25 + state.day * 12) * chap.rewardMult * getTechMult('gold', 0.15));
+
+        state.gold += dayGold + bonusGold;
+        state.crystal += dayCrystal;
+
+        // Auto-repair all towers & walls at dawn (+40% HP)
+        state.towers.forEach((t) => {
+          const st = computeTowerStats(t);
+          t.hp = Math.min(st.maxHp, t.hp + st.maxHp * 0.40);
+        });
+
+        // Finite Mode Victory Check (survived all 50 days!)
+        if (state.mode === 'finite' && state.day >= FINITE_TARGET_DAYS) {
+          if (state.day > state.bestDay) state.bestDay = state.day;
+          state.dayTime = 0;
+          state.miniBossSpawnedToday = false;
+          state.megaBossSpawnedToday = false;
+          triggerVictory();
+          return;
+        }
+
+        state.day += 1;
+        state.dayTime = 0;
+        state.miniBossSpawnedToday = false;
+        state.megaBossSpawnedToday = false;
+        if (state.day > state.bestDay) state.bestDay = state.day;
+
+        showToast(`天亮了！进入第 ${state.day} 天：+${dayGold + bonusGold} 金币，+${dayCrystal} 水晶`, 'good');
+        saveGame(true);
+        updateHUD();
+        renderInspectPanel();
+      }
+
+      function triggerVictory() {
+        state.victory = true;
+        state.paused = true;
+        const winBonus = 50;
+        state.crystal += winBonus;
+        saveGame(true);
+        document.getElementById('victory-summary').textContent = `你成功在有限模式下坚守满 ${FINITE_TARGET_DAYS} 天，累计击杀 ${state.kills} 名敌人！`;
+        document.getElementById('victory-reward').textContent = `通关额外奖励：+${winBonus} 水晶`;
+        document.getElementById('victory-overlay').classList.remove('hidden');
+        updateHUD();
+      }
+
+      // ==================== COMBAT & SIMULATION ====================
+      function spawnParticles(x, y, color, count = 5) {
+        if (state.particles.length > 220) return;
+        for (let i = 0; i < count; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 35 + Math.random() * 95;
+          state.particles.push({
+            x, y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            size: 2.5 + Math.random() * 3.5,
+            color,
+            life: 0.35 + Math.random() * 0.25,
+            maxLife: 0.6
+          });
+        }
+      }
+
+      function addFloatText(x, y, text, color = '#f8fafc', big = false) {
+        if (!state.showDmgNum || state.floatTexts.length > 50) return;
+        state.floatTexts.push({
+          x: x + (Math.random() - 0.5) * 16,
+          y: y - 10,
+          text,
+          color,
+          big,
+          life: 0.65,
+          maxLife: 0.65
+        });
+      }
+
+      function damageEnemy(enemy, rawDmg, sourceTower, isCrit = false, color = '#f8fafc') {
+        if (enemy.hp <= 0) return;
+        enemy.hp -= rawDmg;
+        enemy.hitFlash = 0.1;
+        if (sourceTower) sourceTower.totalDmg += rawDmg;
+        addFloatText(enemy.x, enemy.y, isCrit ? `${Math.round(rawDmg)}!` : `${Math.round(rawDmg)}`, isCrit ? '#facc15' : color, isCrit);
+
+        if (enemy.hp <= 0) {
+          state.kills += 1;
+          state.gold += enemy.goldReward;
+          if (enemy.crystalReward > 0) {
+            state.crystal += enemy.crystalReward;
+            addFloatText(enemy.x, enemy.y - 16, `+${enemy.crystalReward}◆`, '#38bdf8', true);
+          }
+          spawnParticles(enemy.x, enemy.y, enemy.color, enemy.kind === 'megaboss' ? 28 : enemy.kind === 'miniboss' ? 16 : 7);
+
+          // Splitter splits into 2 fast mini-drones on death
+          if (enemy.kind === 'splitter') {
+            for (let k = 0; k < 2; k++) {
+              spawnEnemy('mini', {
+                x: enemy.x + (k === 0 ? -14 : 14),
+                y: enemy.y + (Math.random() - 0.5) * 16
+              });
+            }
+          }
+        }
+      }
+
+      function stepSimulation(dt) {
+        // Camera keyboard pan works even while paused!
+        const panSpeed = (460 / camera.zoom) * dt;
+        if (keysHeld.has('w') || keysHeld.has('arrowup')) camera.y -= panSpeed;
+        if (keysHeld.has('s') || keysHeld.has('arrowdown')) camera.y += panSpeed;
+        if (keysHeld.has('a') || keysHeld.has('arrowleft')) camera.x -= panSpeed;
+        if (keysHeld.has('d') || keysHeld.has('arrowright')) camera.x += panSpeed;
+        if (keysHeld.size > 0) clampCamera();
+
+        if (state.paused || state.gameOver || state.victory) return;
+        const simDt = dt * state.speed;
+
+        // 1. Passive Resources
+        const rates = getPassiveRates();
+        state.gold += rates.gps * simDt;
+        state.crystal += rates.cps * simDt;
+
+        // 2. Day/Night Progression & Spawning
+        state.dayTime += simDt;
+        if (state.dayTime >= state.dayDuration) {
+          triggerDawn();
+          return;
+        }
+
+        const phase = getDayPhase();
+        const spawnPerSec = phase.spawnRate * (0.78 + state.day * 0.16);
+        state.spawnAccum += spawnPerSec * simDt;
+        while (state.spawnAccum >= 1) {
+          state.spawnAccum -= 1;
+          const r = Math.random();
+          if (state.day >= 4 && r < 0.14) spawnEnemy('siege');
+          else if (state.day >= 3 && r < 0.28) spawnEnemy('splitter');
+          else if (state.day >= 2 && r < 0.44) spawnEnemy('tank');
+          else if (r < 0.66) spawnEnemy('fast');
+          else spawnEnemy('normal');
+        }
+
+        // Mini-Boss (中小型Boss): spawns every night from Day 2 onward (and if Day 1 late night, spawn a weakened mini-boss? Better: Day 2+ so Day 1 is smooth, or Day 1 late dusk? Let's spawn Mini-Boss on Day 1 night? Actually Day 2+ or Day 1 at 78% night so player can see Mini-Boss quickly!)
+        if (phase.id === 'night' && !state.miniBossSpawnedToday && state.dayTime > state.dayDuration * 0.72) {
+          state.miniBossSpawnedToday = true;
+          spawnEnemy('miniboss');
+          Sound.play('boss');
+          showToast(`警告：中小型 Boss「精英领主」已逼近防线！`, 'purple');
+        }
+
+        // Mega-Boss (大型Boss): spawns every 3rd day at night (Day 3, 6, 9...)
+        if (phase.id === 'night' && state.day % 3 === 0 && !state.megaBossSpawnedToday && state.dayTime > state.dayDuration * 0.78) {
+          state.megaBossSpawnedToday = true;
+          spawnEnemy('megaboss');
+          Sound.play('boss');
+          showToast(`高危警报：第 ${state.day} 天大型 Boss「终焉巨兽」降临！`, 'purple');
+        }
+
+        // 3. Towers Action
+        const sunCenter = cellWorldCenter(CENTER_C, CENTER_R);
+        state.towers.forEach((tower) => {
+          const st = computeTowerStats(tower);
+
+          // Self-regen (Walls & Aegis Thermal aura)
+          const totalRegen = st.regen + st.aura.healPerSec;
+          if (totalRegen > 0 && tower.hp < st.maxHp) {
+            tower.hp = Math.min(st.maxHp, tower.hp + totalRegen * simDt);
+          }
+
+          if (tower.type === 'mine' || tower.type === 'crystalMine' || tower.type === 'wall' || tower.type === 'thermal') {
+            if (tower.type === 'thermal' && tower.branch === 'aegis') {
+              const pos = cellWorldCenter(tower.c, tower.r);
+              const burnR = st.range * TILE_SIZE;
+              state.enemies.forEach((e) => {
+                if (e.hp > 0 && Math.hypot(e.x - pos.x, e.y - pos.y) <= burnR) {
+                  e.hp -= 26 * simDt;
+                  if (e.hp <= 0) {
+                    state.kills += 1;
+                    state.gold += e.goldReward;
+                    spawnParticles(e.x, e.y, '#fb923c', 6);
+                  }
+                }
+              });
+            }
+            return;
+          }
+
+          tower.cooldown -= simDt;
+          if (tower.cooldown > 0) return;
+
+          const pos = cellWorldCenter(tower.c, tower.r);
+          const rangePx = st.range * TILE_SIZE;
+
+          let candidates = [];
+          for (let i = 0; i < state.enemies.length; i++) {
+            const e = state.enemies[i];
+            if (e.hp <= 0) continue;
+            const dTower = Math.hypot(e.x - pos.x, e.y - pos.y);
+            if (dTower <= rangePx) {
+              const dSun = Math.hypot(e.x - sunCenter.x, e.y - sunCenter.y);
+              candidates.push({ e, dSun });
+            }
+          }
+          if (candidates.length === 0) return;
+          candidates.sort((a, b) => a.dSun - b.dSun);
+
+          const primary = candidates[0].e;
+          tower.angle = Math.atan2(primary.y - pos.y, primary.x - pos.x);
+          tower.cooldown = 1 / Math.max(0.1, st.rate);
+
+          const isCrit = Math.random() < st.critChance;
+          const finalDmg = st.dmg * (isCrit ? 2.0 : 1.0);
+
+          if (tower.type === 'frost') {
+            Sound.play('frost');
+            state.beams.push({
+              kind: 'ring',
+              x: pos.x,
+              y: pos.y,
+              radius: rangePx,
+              color: TIER_COLORS[tower.tier],
+              life: 0.24,
+              maxLife: 0.24
+            });
+            candidates.forEach(({ e }) => {
+              e.slowTimer = 2.2;
+              e.slowFactor = Math.max(e.slowFactor, st.slow);
+              damageEnemy(e, finalDmg, tower, isCrit, '#38bdf8');
+            });
+          } else if (tower.type === 'laser') {
+            Sound.play('laser');
+            const targets = candidates.slice(0, st.chain).map((c) => c.e);
+            targets.forEach((tEnemy) => {
+              damageEnemy(tEnemy, finalDmg, tower, isCrit, '#c084fc');
+              state.beams.push({
+                kind: 'line',
+                x1: pos.x,
+                y1: pos.y,
+                x2: tEnemy.x,
+                y2: tEnemy.y,
+                color: TIER_COLORS[tower.tier],
+                width: tower.branch === 'focus' ? 4.8 : 2.8,
+                life: 0.16,
+                maxLife: 0.16
+              });
+            });
+          } else {
+            Sound.play(tower.type === 'cannon' ? 'cannon' : 'shoot');
+            const shots = tower.type === 'arrow' ? st.multi : 1;
+            for (let s = 0; s < shots; s++) {
+              const tgt = candidates[s % candidates.length].e;
+              const ang = Math.atan2(tgt.y - pos.y, tgt.x - pos.x) + (shots > 1 ? (s - (shots - 1) / 2) * 0.08 : 0);
+              state.projectiles.push({
+                x: pos.x,
+                y: pos.y,
+                vx: Math.cos(ang) * TILE_SIZE * (tower.type === 'cannon' ? 5.8 : 9.8),
+                vy: Math.sin(ang) * TILE_SIZE * (tower.type === 'cannon' ? 5.8 : 9.8),
+                targetId: tgt.id,
+                dmg: finalDmg,
+                isCrit,
+                splash: st.splash * TILE_SIZE,
+                stun: st.stun,
+                cluster: tower.branch === 'cluster',
+                color: tower.type === 'sun' ? '#fbbf24' : TIER_COLORS[tower.tier],
+                radius: tower.type === 'cannon' ? 5.5 : 3.5,
+                sourceTower: tower,
+                life: 1.6
+              });
+            }
+          }
+        });
+
+        // 4. Projectiles Update
+        for (let i = state.projectiles.length - 1; i >= 0; i--) {
+          const p = state.projectiles[i];
+          p.life -= simDt;
+          if (p.life <= 0) { state.projectiles.splice(i, 1); continue; }
+
+          const tgt = state.enemies.find((e) => e.id === p.targetId && e.hp > 0);
+          if (tgt) {
+            const spd = Math.hypot(p.vx, p.vy);
+            const ang = Math.atan2(tgt.y - p.y, tgt.x - p.x);
+            p.vx = Math.cos(ang) * spd;
+            p.vy = Math.sin(ang) * spd;
+          }
+
+          p.x += p.vx * simDt;
+          p.y += p.vy * simDt;
+
+          let hitEnemy = null;
+          for (let j = 0; j < state.enemies.length; j++) {
+            const e = state.enemies[j];
+            if (e.hp <= 0) continue;
+            if (Math.hypot(e.x - p.x, e.y - p.y) <= e.radius * TILE_SIZE + p.radius + 3) {
+              hitEnemy = e;
+              break;
+            }
+          }
+
+          if (hitEnemy) {
+            if (p.splash > 0) {
+              state.beams.push({ kind: 'ring', x: p.x, y: p.y, radius: p.splash, color: '#fb923c', life: 0.2, maxLife: 0.2 });
+              state.enemies.forEach((e) => {
+                if (e.hp > 0 && Math.hypot(e.x - p.x, e.y - p.y) <= p.splash) {
+                  damageEnemy(e, p.dmg, p.sourceTower, p.isCrit, '#fb923c');
+                  if (p.stun > 0 && e.kind !== 'megaboss') {
+                    e.stunTimer = Math.max(e.stunTimer, p.stun);
+                    const pushAng = Math.atan2(e.y - sunCenter.y, e.x - sunCenter.x);
+                    e.x += Math.cos(pushAng) * TILE_SIZE * 0.22;
+                    e.y += Math.sin(pushAng) * TILE_SIZE * 0.22;
+                  }
+                }
+              });
+              spawnParticles(p.x, p.y, '#fb923c', p.cluster ? 12 : 7);
+            } else {
+              damageEnemy(hitEnemy, p.dmg, p.sourceTower, p.isCrit, p.color);
+              spawnParticles(p.x, p.y, p.color, 3);
+            }
+            state.projectiles.splice(i, 1);
+          }
+        }
+
+        // 5. Enemies Movement, Boss Summons & Attacking Towers/Walls
+        for (let i = state.enemies.length - 1; i >= 0; i--) {
+          const e = state.enemies[i];
+          if (e.hp <= 0) { state.enemies.splice(i, 1); continue; }
+          if (e.hitFlash > 0) e.hitFlash -= simDt;
+          if (e.slowTimer > 0) {
+            e.slowTimer -= simDt;
+            if (e.slowTimer <= 0) e.slowFactor = 0;
+          }
+          if (e.stunTimer > 0) { e.stunTimer -= simDt; continue; }
+
+          // Mega-Boss periodically summons 3 mini-drones
+          if (e.kind === 'megaboss') {
+            e.summonTimer -= simDt;
+            if (e.summonTimer <= 0) {
+              e.summonTimer = 6.5;
+              state.beams.push({ kind: 'ring', x: e.x, y: e.y, radius: TILE_SIZE * 1.8, color: '#ec4899', life: 0.35, maxLife: 0.35 });
+              for (let s = 0; s < 3; s++) {
+                const a = (s * Math.PI * 2) / 3 + Math.random() * 0.5;
+                spawnEnemy('mini', { x: e.x + Math.cos(a) * 32, y: e.y + Math.sin(a) * 32 });
+              }
+            }
+          }
+
+          let blockingTower = null;
+          state.towers.forEach((t) => {
+            if (blockingTower) return;
+            const tc = cellWorldCenter(t.c, t.r);
+            const dist = Math.hypot(tc.x - e.x, tc.y - e.y);
+            const hitDist = (t.type === 'sun' ? 0.45 : t.type === 'wall' ? 0.46 : 0.38) * TILE_SIZE + e.radius * TILE_SIZE;
+            if (dist <= hitDist) blockingTower = t;
+          });
+
+          if (blockingTower) {
+            e.atkTimer -= simDt;
+            if (e.atkTimer <= 0) {
+              e.atkTimer = 0.85;
+              const tSt = computeTowerStats(blockingTower);
+              const incoming = e.dmg * (blockingTower.type === 'wall' ? e.wallMult : 1.0) * (1 - tSt.armor);
+              blockingTower.hp -= incoming;
+
+              // Wall Thorns reflection & Shield slow-on-hit
+              if (tSt.reflect > 0) {
+                damageEnemy(e, e.dmg * tSt.reflect, blockingTower, false, '#cbd5e1');
+              }
+              if (tSt.slowOnHit > 0) {
+                e.slowTimer = Math.max(e.slowTimer, 2.0);
+                e.slowFactor = Math.max(e.slowFactor, tSt.slowOnHit);
+              }
+
+              const tc = cellWorldCenter(blockingTower.c, blockingTower.r);
+              spawnParticles(tc.x, tc.y, blockingTower.type === 'wall' ? '#94a3b8' : '#f43f5e', 4);
+              if (blockingTower.hp <= 0) {
+                if (blockingTower.type === 'sun') {
+                  blockingTower.hp = 0;
+                  triggerGameOver();
+                  return;
+                } else {
+                  state.towers.delete(cellKey(blockingTower.c, blockingTower.r));
+                  showToast(`${TOWER_DEFS[blockingTower.type].name} 被摧毁！`, 'warn');
+                  if (state.selectedCell && state.selectedCell.c === blockingTower.c && state.selectedCell.r === blockingTower.r) {
+                    state.selectedCell = null;
+                    renderInspectPanel();
+                  }
+                }
+              }
+            }
+          } else {
+            const ang = Math.atan2(sunCenter.y - e.y, sunCenter.x - e.x);
+            const spdPx = e.speed * TILE_SIZE * (1 - e.slowFactor);
+            e.x += Math.cos(ang) * spdPx * simDt;
+            e.y += Math.sin(ang) * spdPx * simDt;
+          }
+        }
+
+        // 6. Visual FX Update
+        for (let i = state.beams.length - 1; i >= 0; i--) {
+          state.beams[i].life -= simDt;
+          if (state.beams[i].life <= 0) state.beams.splice(i, 1);
+        }
+        for (let i = state.particles.length - 1; i >= 0; i--) {
+          const pt = state.particles[i];
+          pt.x += pt.vx * dt;
+          pt.y += pt.vy * dt;
+          pt.life -= dt;
+          if (pt.life <= 0) state.particles.splice(i, 1);
+        }
+        for (let i = state.floatTexts.length - 1; i >= 0; i--) {
+          const ft = state.floatTexts[i];
+          ft.y -= 26 * dt;
+          ft.life -= dt;
+          if (ft.life <= 0) state.floatTexts.splice(i, 1);
+        }
+        if (state.dawnWave) {
+          state.dawnWave.radius += TILE_SIZE * 18 * dt;
+          state.dawnWave.alpha = Math.max(0, 1 - state.dawnWave.radius / state.dawnWave.maxRadius);
+          if (state.dawnWave.alpha <= 0) state.dawnWave = null;
+        }
+      }
+
+      function triggerGameOver() {
+        state.gameOver = true;
+        const bonusCrystal = Math.max(1, Math.floor(state.day * 1.5));
+        state.crystal += bonusCrystal;
+        saveGame(true);
+
+        document.getElementById('gameover-summary').textContent = `你坚守到了第 ${state.day} 天，累计击杀 ${state.kills} 名敌人。`;
+        document.getElementById('gameover-reward').textContent = `结算额外奖励：+${bonusCrystal} 水晶`;
+        document.getElementById('gameover-overlay').classList.remove('hidden');
+        updateHUD();
+      }
+
+      // ==================== RENDERING ====================
+      function resizeCanvas() {
+        const rect = stageEl.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvasW = Math.max(280, Math.floor(rect.width));
+        canvasH = Math.max(240, Math.floor(rect.height));
+
+        canvas.width = Math.floor(canvasW * dpr);
+        canvas.height = Math.floor(canvasH * dpr);
+        canvas.style.width = canvasW + 'px';
+        canvas.style.height = canvasH + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        clampCamera();
+        render();
+      }
+
+      function drawPolygon(cx, cy, radius, sides, rotation = 0) {
+        ctx.beginPath();
+        for (let i = 0; i < sides; i++) {
+          const a = rotation + (i * Math.PI * 2) / sides;
+          const x = cx + Math.cos(a) * radius;
+          const y = cy + Math.sin(a) * radius;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+      }
+
+      function drawBunkerModel(tower, pos, color) {
+        const half = TILE_SIZE * 0.42;
+        const cut = TILE_SIZE * 0.12;
+
+        // Draw connecting armor struts to adjacent walls (creates continuous barricade line!)
+        const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+        ctx.fillStyle = '#334155';
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.5;
+        dirs.forEach(([dc, dr]) => {
+          const nb = state.towers.get(cellKey(tower.c + dc, tower.r + dr));
+          if (nb && nb.type === 'wall') {
+            const bx = pos.x + dc * (TILE_SIZE * 0.36);
+            const by = pos.y + dr * (TILE_SIZE * 0.36);
+            const bw = dc !== 0 ? TILE_SIZE * 0.30 : TILE_SIZE * 0.24;
+            const bh = dr !== 0 ? TILE_SIZE * 0.30 : TILE_SIZE * 0.24;
+            ctx.fillRect(bx - bw / 2, by - bh / 2, bw, bh);
+          }
+        });
+
+        // Chamfered octagonal armored bunker body
+        ctx.beginPath();
+        ctx.moveTo(pos.x - half + cut, pos.y - half);
+        ctx.lineTo(pos.x + half - cut, pos.y - half);
+        ctx.lineTo(pos.x + half, pos.y - half + cut);
+        ctx.lineTo(pos.x + half, pos.y + half - cut);
+        ctx.lineTo(pos.x + half - cut, pos.y + half);
+        ctx.lineTo(pos.x - half + cut, pos.y + half);
+        ctx.lineTo(pos.x - half, pos.y + half - cut);
+        ctx.lineTo(pos.x - half, pos.y - half + cut);
+        ctx.closePath();
+
+        ctx.fillStyle = tower.branch === 'shield' ? '#0f2942' : '#1e293b';
+        ctx.fill();
+        ctx.lineWidth = 2.6;
+        ctx.strokeStyle = color;
+        ctx.stroke();
+
+        // Inner armor plate + diagonal tactical ribs
+        const inner = half * 0.56;
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(pos.x - inner, pos.y - inner, inner * 2, inner * 2);
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(pos.x - inner, pos.y - inner);
+        ctx.lineTo(pos.x + inner, pos.y + inner);
+        ctx.moveTo(pos.x + inner, pos.y - inner);
+        ctx.lineTo(pos.x - inner, pos.y + inner);
+        ctx.stroke();
+
+        // Center shield core dot (glows brighter for purple branches)
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, 4.2, 0, Math.PI * 2);
+        ctx.fillStyle = tower.branch === 'thorns' ? '#f43f5e' : tower.branch === 'shield' ? '#38bdf8' : color;
+        ctx.fill();
+      }
+
+      function renderMinimap() {
+        const mw = minimapCanvas.width;
+        const mh = minimapCanvas.height;
+        mctx.clearRect(0, 0, mw, mh);
+        mctx.fillStyle = '#070b14';
+        mctx.fillRect(0, 0, mw, mh);
+
+        const sx = mw / WORLD_W;
+        const sy = mh / WORLD_H;
+
+        // Towers & Walls
+        state.towers.forEach((t) => {
+          const p = cellWorldCenter(t.c, t.r);
+          mctx.fillStyle = t.type === 'sun' ? '#fbbf24' : t.type === 'crystalMine' ? '#38bdf8' : t.type === 'wall' ? '#94a3b8' : TIER_COLORS[t.tier];
+          const sz = t.type === 'sun' ? 5 : 3.5;
+          mctx.fillRect(p.x * sx - sz / 2, p.y * sy - sz / 2, sz, sz);
+        });
+
+        // Enemies
+        state.enemies.forEach((e) => {
+          mctx.fillStyle = e.kind === 'megaboss' ? '#ec4899' : e.kind === 'miniboss' ? '#c026d3' : '#f43f5e';
+          const sz = e.kind === 'megaboss' ? 5.5 : e.kind === 'miniboss' ? 4 : 2.2;
+          mctx.beginPath();
+          mctx.arc(e.x * sx, e.y * sy, sz / 2, 0, Math.PI * 2);
+          mctx.fill();
+        });
+
+        // Camera Viewport Rectangle
+        const viewW = (canvasW / camera.zoom) * sx;
+        const viewH = (canvasH / camera.zoom) * sy;
+        const vx = camera.x * sx - viewW / 2;
+        const vy = camera.y * sy - viewH / 2;
+        mctx.strokeStyle = 'rgba(251, 191, 36, 0.85)';
+        mctx.lineWidth = 1.2;
+        mctx.strokeRect(vx, vy, viewW, viewH);
+      }
+
+      function render() {
+        const ratio = state.dayTime / state.dayDuration;
+        let bgTop = '#0e172a';
+        let bgBot = '#090d16';
+        if (ratio < 0.35) { bgTop = '#111c33'; bgBot = '#0b1220'; }
+        else if (ratio < 0.68) { bgTop = '#1f172a'; bgBot = '#0d0f1a'; }
+        else { bgTop = '#0c0a1d'; bgBot = '#06070f'; }
+
+        const grad = ctx.createRadialGradient(canvasW / 2, canvasH / 2, 40, canvasW / 2, canvasH / 2, Math.max(canvasW, canvasH) * 0.75);
+        grad.addColorStop(0, bgTop);
+        grad.addColorStop(1, bgBot);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvasW, canvasH);
+
+        // Apply Camera Transform
+        ctx.save();
+        ctx.translate(canvasW / 2, canvasH / 2);
+        ctx.scale(camera.zoom, camera.zoom);
+        ctx.translate(-camera.x, -camera.y);
+
+        // World Battlefield Floor
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.45)';
+        ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+
+        // World Outer Border (Spawn Perimeter)
+        ctx.strokeStyle = 'rgba(244, 63, 94, 0.25)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(0, 0, WORLD_W, WORLD_H);
+
+        // Grid Lines
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.085)';
+        ctx.lineWidth = 1;
+        for (let c = 0; c <= GRID_COLS; c++) {
+          const x = c * TILE_SIZE + 0.5;
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, WORLD_H);
+          ctx.stroke();
+        }
+        for (let r = 0; r <= GRID_ROWS; r++) {
+          const y = r * TILE_SIZE + 0.5;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(WORLD_W, y);
+          ctx.stroke();
+        }
+
+        // Thermal Aura Zones
+        state.towers.forEach((t) => {
+          if (t.type !== 'thermal') return;
+          const pos = cellWorldCenter(t.c, t.r);
+          const st = computeTowerStats(t);
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, st.range * TILE_SIZE, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(251, 146, 60, 0.06)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(251, 146, 60, 0.22)';
+          ctx.setLineDash([4, 4]);
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // Selected Tower Range & Frame
+        if (state.selectedCell) {
+          const selT = state.towers.get(cellKey(state.selectedCell.c, state.selectedCell.r));
+          if (selT) {
+            const pos = cellWorldCenter(selT.c, selT.r);
+            const st = computeTowerStats(selT);
+            if (st.range > 0) {
+              ctx.save();
+              ctx.beginPath();
+              ctx.arc(pos.x, pos.y, st.range * TILE_SIZE, 0, Math.PI * 2);
+              ctx.fillStyle = 'rgba(251, 191, 36, 0.07)';
+              ctx.fill();
+              ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+              ctx.lineWidth = 1.5;
+              ctx.stroke();
+              ctx.restore();
+            }
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(selT.c * TILE_SIZE + 1.5, selT.r * TILE_SIZE + 1.5, TILE_SIZE - 3, TILE_SIZE - 3);
+          }
+        }
+
+        // Hover Cell Preview when building
+        if (state.hoverCell && state.buildType) {
+          const { c, r } = state.hoverCell;
+          const occupied = state.towers.has(cellKey(c, r));
+          const def = TOWER_DEFS[state.buildType];
+          const canAfford = state.gold >= def.costGold;
+          const pos = cellWorldCenter(c, r);
+
+          ctx.fillStyle = occupied ? 'rgba(244, 63, 94, 0.25)' : canAfford ? 'rgba(74, 222, 128, 0.22)' : 'rgba(251, 191, 36, 0.18)';
+          ctx.fillRect(c * TILE_SIZE + 1, r * TILE_SIZE + 1, TILE_SIZE - 2, TILE_SIZE - 2);
+
+          if (!occupied && def.tiers[0].range > 0) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(pos.x, pos.y, def.tiers[0].range * TILE_SIZE, 0, Math.PI * 2);
+            ctx.strokeStyle = canAfford ? 'rgba(74, 222, 128, 0.45)' : 'rgba(251, 191, 36, 0.35)';
+            ctx.setLineDash([5, 4]);
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        // Draw Towers & Bunkers
+        state.towers.forEach((t) => {
+          const pos = cellWorldCenter(t.c, t.r);
+          const st = computeTowerStats(t);
+          const color = TIER_COLORS[t.tier];
+          const r = TILE_SIZE * (t.type === 'sun' ? 0.36 : 0.31);
+
+          ctx.save();
+          ctx.shadowColor = TIER_GLOW[t.tier];
+          ctx.shadowBlur = t.tier >= 2 ? 14 : 7;
+
+          if (t.type === 'wall') {
+            drawBunkerModel(t, pos, color);
+          } else if (t.type === 'sun') {
+            const pulse = 1 + Math.sin(performance.now() * 0.004) * 0.05;
+            ctx.beginPath();
+            ctx.arc(pos.x, pos.y, r * pulse, 0, Math.PI * 2);
+            ctx.fillStyle = '#fbbf24';
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = color;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(pos.x, pos.y, r * 0.42, 0, Math.PI * 2);
+            ctx.fillStyle = '#fffbeb';
+            ctx.fill();
+          } else if (t.type === 'arrow') {
+            drawPolygon(pos.x, pos.y, r, 3, t.angle);
+            ctx.fillStyle = '#0f172a';
+            ctx.fill();
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = color;
+            ctx.stroke();
+          } else if (t.type === 'frost') {
+            drawPolygon(pos.x, pos.y, r, 4, Math.PI / 4);
+            ctx.fillStyle = '#0c4a6e';
+            ctx.fill();
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = color;
+            ctx.stroke();
+          } else if (t.type === 'cannon') {
+            drawPolygon(pos.x, pos.y, r, 4, 0);
+            ctx.fillStyle = '#1e293b';
+            ctx.fill();
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = color;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+            ctx.lineTo(pos.x + Math.cos(t.angle) * r * 1.15, pos.y + Math.sin(t.angle) * r * 1.15);
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = color;
+            ctx.stroke();
+          } else if (t.type === 'laser') {
+            drawPolygon(pos.x, pos.y, r, 6, Math.PI / 6);
+            ctx.fillStyle = '#1e1b4b';
+            ctx.fill();
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = color;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(pos.x, pos.y, r * 0.32, 0, Math.PI * 2);
+            ctx.fillStyle = color;
+            ctx.fill();
+          } else if (t.type === 'mine') {
+            drawPolygon(pos.x, pos.y, r * 0.95, 5, -Math.PI / 2);
+            ctx.fillStyle = '#422006';
+            ctx.fill();
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = color;
+            ctx.stroke();
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = 'bold 13px Inter';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('¥', pos.x, pos.y + 1);
+          } else if (t.type === 'crystalMine') {
+            drawPolygon(pos.x, pos.y, r * 1.02, 6, 0);
+            ctx.fillStyle = '#082f49';
+            ctx.fill();
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = color;
+            ctx.stroke();
+            drawPolygon(pos.x, pos.y, r * 0.56, 4, Math.PI / 4);
+            ctx.fillStyle = '#38bdf8';
+            ctx.fill();
+            ctx.strokeStyle = '#e0f2fe';
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+          } else if (t.type === 'thermal') {
+            ctx.beginPath();
+            ctx.arc(pos.x, pos.y, r * 0.9, 0, Math.PI * 2);
+            ctx.fillStyle = '#431407';
+            ctx.fill();
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = color;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(pos.x, pos.y, r * 0.42, 0, Math.PI * 2);
+            ctx.fillStyle = '#fb923c';
+            ctx.fill();
+          }
+
+          ctx.restore();
+
+          if (st.aura.chilled) {
+            ctx.fillStyle = '#38bdf8';
+            ctx.font = 'bold 11px Inter';
+            ctx.textAlign = 'right';
+            ctx.fillText('❄', pos.x + TILE_SIZE * 0.42, pos.y - TILE_SIZE * 0.24);
+          }
+
+          if (t.hp < st.maxHp) {
+            const bw = TILE_SIZE * 0.72;
+            const bh = 4;
+            const bx = pos.x - bw / 2;
+            const by = pos.y + TILE_SIZE * 0.38;
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+            ctx.fillRect(bx, by, bw, bh);
+            ctx.fillStyle = t.type === 'sun' ? '#fbbf24' : t.type === 'wall' ? '#38bdf8' : '#4ade80';
+            ctx.fillRect(bx, by, bw * Math.max(0, t.hp / st.maxHp), bh);
+          }
+        });
+
+        // Draw Beams & Rings
+        state.beams.forEach((b) => {
+          const alpha = Math.max(0, b.life / b.maxLife);
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          if (b.kind === 'line') {
+            ctx.strokeStyle = b.color;
+            ctx.lineWidth = b.width;
+            ctx.shadowColor = b.color;
+            ctx.shadowBlur = 10;
+            ctx.beginPath();
+            ctx.moveTo(b.x1, b.y1);
+            ctx.lineTo(b.x2, b.y2);
+            ctx.stroke();
+          } else if (b.kind === 'ring') {
+            ctx.strokeStyle = b.color;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(b.x, b.y, b.radius * (1 - alpha * 0.25), 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          ctx.restore();
+        });
+
+        // Draw Enemies (7 Varieties including Mini-Boss & Mega-Boss)
+        const nowMs = performance.now();
+        const sunCenter = cellWorldCenter(CENTER_C, CENTER_R);
+        state.enemies.forEach((e) => {
+          const er = e.radius * TILE_SIZE;
+          ctx.save();
+          ctx.fillStyle = e.hitFlash > 0 ? '#ffffff' : (e.slowTimer > 0 ? '#38bdf8' : e.color);
+          ctx.shadowColor = e.color;
+          ctx.shadowBlur = e.kind === 'megaboss' ? 22 : e.kind === 'miniboss' ? 14 : 6;
+
+          if (e.shape === 'circle') {
+            ctx.beginPath();
+            ctx.arc(e.x, e.y, er, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (e.shape === 'triangle') {
+            drawPolygon(e.x, e.y, er * 1.15, 3, Math.atan2(sunCenter.y - e.y, sunCenter.x - e.x));
+            ctx.fill();
+          } else if (e.shape === 'square') {
+            ctx.fillRect(e.x - er, e.y - er, er * 2, er * 2);
+          } else if (e.shape === 'diamond') {
+            drawPolygon(e.x, e.y, er * 1.15, 4, Math.PI / 4 + nowMs * 0.002);
+            ctx.fill();
+            ctx.strokeStyle = '#cffafe';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+          } else if (e.shape === 'pentagon') {
+            drawPolygon(e.x, e.y, er * 1.1, 5, Math.atan2(sunCenter.y - e.y, sunCenter.x - e.x));
+            ctx.fill();
+            ctx.strokeStyle = '#fef08a';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          } else if (e.shape === 'octagon') {
+            // Enlarged Mini-Boss: outer dashed halo + dual-ring rotating octagon
+            ctx.beginPath();
+            ctx.arc(e.x, e.y, er * 1.22, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(217, 70, 239, 0.45)';
+            ctx.lineWidth = 2.5;
+            ctx.setLineDash([6, 5]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            drawPolygon(e.x, e.y, er * 1.05, 8, nowMs * 0.0018);
+            ctx.fill();
+            ctx.strokeStyle = '#f5d0fe';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            drawPolygon(e.x, e.y, er * 0.52, 4, -nowMs * 0.003);
+            ctx.fillStyle = '#fae8ff';
+            ctx.fill();
+          } else if (e.shape === 'megacore') {
+            // Enlarged Mega-Boss: massive rotating ring + 4 orbiting satellites + nested core
+            const orbitR = er * 1.24;
+            ctx.beginPath();
+            ctx.arc(e.x, e.y, orbitR, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(236, 72, 153, 0.55)';
+            ctx.lineWidth = 3.5;
+            ctx.setLineDash([10, 7]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            for (let k = 0; k < 4; k++) {
+              const oa = nowMs * 0.002 + (k * Math.PI) / 2;
+              const ox = e.x + Math.cos(oa) * orbitR;
+              const oy = e.y + Math.sin(oa) * orbitR;
+              drawPolygon(ox, oy, 7, 4, oa);
+              ctx.fillStyle = '#f472b6';
+              ctx.fill();
+            }
+
+            drawPolygon(e.x, e.y, er, 6, nowMs * 0.0012);
+            ctx.fillStyle = e.hitFlash > 0 ? '#ffffff' : (e.slowTimer > 0 ? '#38bdf8' : e.color);
+            ctx.fill();
+            ctx.strokeStyle = '#fbcfe8';
+            ctx.lineWidth = 3.5;
+            ctx.stroke();
+
+            drawPolygon(e.x, e.y, er * 0.62, 6, -nowMs * 0.002);
+            ctx.strokeStyle = '#f9a8d4';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            drawPolygon(e.x, e.y, er * 0.42, 3, -nowMs * 0.0028);
+            ctx.fillStyle = '#fdf2f8';
+            ctx.fill();
+          }
+          ctx.restore();
+
+          if (e.hp < e.maxHp || e.kind === 'miniboss' || e.kind === 'megaboss') {
+            const bw = e.kind === 'megaboss' ? er * 2.1 : er * 2.3;
+            const bh = e.kind === 'megaboss' ? 7 : e.kind === 'miniboss' ? 5 : 3;
+            const bx = e.x - bw / 2;
+            const by = e.y - er * (e.kind === 'megaboss' ? 1.38 : e.kind === 'miniboss' ? 1.32 : 1.0) - 9;
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+            ctx.fillRect(bx, by, bw, bh);
+            ctx.fillStyle = e.kind === 'megaboss' ? '#ec4899' : e.kind === 'miniboss' ? '#d946ef' : '#fb7185';
+            ctx.fillRect(bx, by, bw * Math.max(0, e.hp / e.maxHp), bh);
+          }
+        });
+
+        // Draw Projectiles
+        state.projectiles.forEach((p) => {
+          ctx.save();
+          ctx.fillStyle = p.color;
+          ctx.shadowColor = p.color;
+          ctx.shadowBlur = 8;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        // Draw Particles
+        state.particles.forEach((pt) => {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+          ctx.fillStyle = pt.color;
+          ctx.fillRect(pt.x - pt.size / 2, pt.y - pt.size / 2, pt.size, pt.size);
+          ctx.restore();
+        });
+
+        // Draw Dawn Shockwave
+        if (state.dawnWave) {
+          ctx.save();
+          ctx.globalAlpha = state.dawnWave.alpha * 0.75;
+          ctx.strokeStyle = '#fde68a';
+          ctx.lineWidth = 10;
+          ctx.beginPath();
+          ctx.arc(state.dawnWave.x, state.dawnWave.y, state.dawnWave.radius, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Draw Floating Damage Numbers
+        state.floatTexts.forEach((ft) => {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, ft.life / ft.maxLife);
+          ctx.fillStyle = ft.color;
+          ctx.font = `${ft.big ? '800 13px' : '600 11px'} Inter`;
+          ctx.textAlign = 'center';
+          ctx.fillText(ft.text, ft.x, ft.y);
+          ctx.restore();
+        });
+
+        ctx.restore(); // End Camera Transform
+        renderMinimap();
+      }
+
+      // ==================== UI UPDATES ====================
+      function updateHUD() {
+        const sun = getSunTower();
+        const sunSt = sun ? computeTowerStats(sun) : { maxHp: 150 };
+        const rates = getPassiveRates();
+        const phase = getDayPhase();
+        const chap = CHAPTERS[state.chapter];
+
+        document.getElementById('hud-day').textContent = state.mode === 'finite' ? `第 ${state.day} / ${FINITE_TARGET_DAYS} 天` : `第 ${state.day} 天`;
+        const modeBadge = document.getElementById('hud-mode-badge');
+        if (modeBadge) {
+          modeBadge.textContent = GAME_MODES[state.mode].badge;
+          modeBadge.className = state.mode === 'finite'
+            ? 'hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35'
+            : 'hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-purple-500/15 text-purple-300 border border-purple-500/35';
+        }
+        document.getElementById('hud-phase-label').textContent = phase.label;
+        document.getElementById('hud-phase-dot').style.backgroundColor = phase.color;
+        document.getElementById('hud-phase-dot').style.boxShadow = `0 0 10px ${phase.color}`;
+        document.getElementById('hud-cycle-bar').style.width = `${Math.min(100, (state.dayTime / state.dayDuration) * 100)}%`;
+
+        document.getElementById('hud-gold').textContent = fmtNum(state.gold);
+        document.getElementById('hud-gold-rate').textContent = `+${rates.gps.toFixed(1)}/s`;
+        document.getElementById('hud-crystal').textContent = fmtNum(state.crystal);
+        document.getElementById('hud-crystal-rate').textContent = rates.cps > 0 ? `+${rates.cps.toFixed(2)}/s` : '';
+        document.getElementById('hud-hp').textContent = `${Math.ceil(sun ? sun.hp : 0)}/${Math.ceil(sunSt.maxHp)}`;
+
+        document.getElementById('hud-chapter-badge').textContent = chap.name;
+        document.getElementById('stat-kills').textContent = fmtNum(state.kills);
+        document.getElementById('stat-best-day').textContent = state.bestDay;
+        document.getElementById('stat-idle-mode').textContent = state.paused ? '已暂停' : '运行中';
+        document.getElementById('stat-idle-mode').className = state.paused ? 'text-amber-400' : 'text-emerald-400';
+
+        // Boss HUD
+        const activeBoss = state.enemies.find((e) => e.kind === 'megaboss' && e.hp > 0) ||
+                           state.enemies.find((e) => e.kind === 'miniboss' && e.hp > 0);
+        const bossHud = document.getElementById('boss-hud');
+        if (activeBoss) {
+          bossHud.classList.remove('hidden');
+          document.getElementById('boss-hud-name').textContent = activeBoss.label;
+          document.getElementById('boss-hud-hp').textContent = `${fmtNum(Math.ceil(activeBoss.hp))} / ${fmtNum(Math.ceil(activeBoss.maxHp))}`;
+          document.getElementById('boss-hud-bar').style.width = `${Math.max(0, (activeBoss.hp / activeBoss.maxHp) * 100)}%`;
+        } else {
+          bossHud.classList.add('hidden');
+        }
+
+        const wb = document.getElementById('weather-banner');
+        if (state.chapter === 'frost') {
+          wb.classList.remove('hidden');
+          wb.classList.add('flex');
+          document.getElementById('weather-icon').textContent = '❄';
+          document.getElementById('weather-text').textContent = '极寒霜冻：未受热能塔庇护的炮塔攻速 -35%';
+        } else if (state.chapter === 'gale') {
+          wb.classList.remove('hidden');
+          wb.classList.add('flex');
+          document.getElementById('weather-icon').textContent = '༄';
+          document.getElementById('weather-text').textContent = '狂风峡谷：敌人移速 +30%，奖励 +45%';
+        } else {
+          wb.classList.add('hidden');
+          wb.classList.remove('flex');
+        }
+      }
+
+      function renderBuildPanel() {
+        const list = document.getElementById('build-list');
+        const cancelBtn = document.getElementById('btn-cancel-build');
+        cancelBtn.classList.toggle('hidden', !state.buildType);
+
+        const buildableKeys = ['arrow', 'frost', 'cannon', 'laser', 'mine', 'crystalMine', 'thermal', 'wall'];
+        list.innerHTML = buildableKeys.map((key) => {
+          const def = TOWER_DEFS[key];
+          const active = state.buildType === key;
+          const canAfford = state.gold >= def.costGold;
+          return `
+            <button data-build="${key}" class="build-item text-left p-3 lg:p-2.5 min-h-[54px] lg:min-h-0 rounded-xl border transition cursor-pointer flex items-center justify-between gap-2 ${
+              active
+                ? 'bg-amber-500/20 border-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.2)]'
+                : 'bg-slate-900/75 hover:bg-slate-800/80 border-slate-800'
+            }">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">${def.key}</span>
+                  <span class="text-xs font-bold text-slate-100">${def.name}</span>
+                  <span class="text-[10px] text-slate-400">${def.role}</span>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-1 line-clamp-1">${def.desc}</p>
+              </div>
+              <div class="shrink-0 text-right">
+                <div class="text-xs font-extrabold tabular-nums ${canAfford ? 'text-amber-300' : 'text-rose-400'}">${def.costGold}</div>
+                <div class="text-[10px] text-slate-500">金币</div>
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderInspectPanel() {
+        const emptyEl = document.getElementById('inspect-empty');
+        const contentEl = document.getElementById('inspect-content');
+
+        if (!state.selectedCell) {
+          emptyEl.classList.remove('hidden');
+          contentEl.classList.add('hidden');
+          return;
+        }
+        const tower = state.towers.get(cellKey(state.selectedCell.c, state.selectedCell.r));
+        if (!tower) {
+          emptyEl.classList.remove('hidden');
+          contentEl.classList.add('hidden');
+          return;
+        }
+
+        emptyEl.classList.add('hidden');
+        contentEl.classList.remove('hidden');
+
+        const def = TOWER_DEFS[tower.type];
+        const tierData = def.tiers[tower.tier];
+        const st = computeTowerStats(tower);
+        const sun = getSunTower();
+        const isMaxTier = tower.tier >= 3;
+        const needSunUpgrade = tower.type !== 'sun' && !isMaxTier && (tower.tier + 1 > sun.tier);
+
+        let branchLabel = '';
+        if (tower.branch && def.branches) {
+          const br = def.branches.find((b) => b.id === tower.branch);
+          if (br) branchLabel = ` · ${br.name}`;
+        }
+
+        let statsHtml = '';
+        if (tower.type === 'wall') {
+          statsHtml = `
+            <div class="bg-slate-900/80 p-2 rounded-lg border border-slate-800"><div class="text-[10px] text-slate-400">装甲减伤</div><div class="text-xs font-bold text-sky-300">${Math.round(st.armor * 100)}%</div></div>
+            <div class="bg-slate-900/80 p-2 rounded-lg border border-slate-800"><div class="text-[10px] text-slate-400">近战反伤</div><div class="text-xs font-bold text-rose-300">${Math.round(st.reflect * 100)}%</div></div>
+            <div class="bg-slate-900/80 p-2 rounded-lg border border-slate-800"><div class="text-[10px] text-slate-400">每秒自愈</div><div class="text-xs font-bold text-emerald-300">+${st.regen.toFixed(1)}/s</div></div>
+            <div class="bg-slate-900/80 p-2 rounded-lg border border-slate-800"><div class="text-[10px] text-slate-400">反伤累计</div><div class="text-xs font-bold text-amber-200">${fmtNum(tower.totalDmg)}</div></div>
+          `;
+        } else if (tower.type === 'mine' || tower.type === 'crystalMine') {
+          statsHtml = `
+            <div class="bg-slate-900/80 p-2 rounded-lg border border-slate-800"><div class="text-[10px] text-slate-400">金币产出</div><div class="text-xs font-bold text-amber-300">+${st.goldPerSec.toFixed(1)}/s</div></div>
+            <div class="bg-slate-900/80 p-2 rounded-lg border border-slate-800"><div class="text-[10px] text-slate-400">水晶产出</div><div class="text-xs font-bold text-sky-300">+${st.crystalPerSec.toFixed(2)}/s</div></div>
+          `;
+        } else if (tower.type === 'thermal') {
+          statsHtml = `
+            <div class="bg-slate-900/80 p-2 rounded-lg border border-slate-800"><div class="text-[10px] text-slate-400">攻速光环</div><div class="text-xs font-bold text-orange-300">+${Math.round((tierData.auraRate + (tower.branch === 'overclock' ? 0.35 : tower.branch === 'aegis' ? 0.15 : 0)) * 100)}%</div></div>
+            <div class="bg-slate-900/80 p-2 rounded-lg border border-slate-800"><div class="text-[10px] text-slate-400">庇护半径</div><div class="text-xs font-bold text-slate-200">${st.range.toFixed(1)} 格</div></div>
+          `;
+        } else {
+          statsHtml = `
+            <div class="bg-slate-900/80 p-2 rounded-lg border border-slate-800"><div class="text-[10px] text-slate-400">单发伤害</div><div class="text-xs font-bold text-slate-100">${Math.round(st.dmg)}</div></div>
+            <div class="bg-slate-900/80 p-2 rounded-lg border border-slate-800"><div class="text-[10px] text-slate-400">攻速</div><div class="text-xs font-bold ${st.aura.chilled ? 'text-sky-400' : 'text-emerald-300'}">${st.rate.toFixed(2)}/s</div></div>
+            <div class="bg-slate-900/80 p-2 rounded-lg border border-slate-800"><div class="text-[10px] text-slate-400">射程</div><div class="text-xs font-bold text-slate-200">${st.range.toFixed(1)} 格</div></div>
+            <div class="bg-slate-900/80 p-2 rounded-lg border border-slate-800"><div class="text-[10px] text-slate-400">累计输出</div><div class="text-xs font-bold text-amber-200">${fmtNum(tower.totalDmg)}</div></div>
+          `;
+        }
+
+        let upgradeHtml = '';
+        if (isMaxTier) {
+          upgradeHtml = `<div class="p-2.5 rounded-xl bg-purple-950/40 border border-purple-500/30 text-center text-xs font-bold text-purple-300">已达最高紫色品质</div>`;
+        } else if (needSunUpgrade) {
+          upgradeHtml = `
+            <div class="p-2.5 rounded-xl bg-amber-950/40 border border-amber-500/30 text-xs text-amber-200 space-y-1.5">
+              <div class="font-bold">需先升级中央「日光塔」至 ${TIER_NAMES[tower.tier + 1]}阶</div>
+              <button id="btn-jump-sun" class="w-full py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-bold text-[11px] border border-amber-500/40 cursor-pointer">前往选中日光塔</button>
+            </div>
+          `;
+        } else if (tower.tier === 2 && def.branches) {
+          const canAfford = state.gold >= tierData.upGold && state.crystal >= tierData.upCrystal;
+          upgradeHtml = `
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-purple-300">蓝升紫 · 选择进阶分支</span>
+                <span class="text-[11px] ${canAfford ? 'text-slate-300' : 'text-rose-400'}">${tierData.upGold}金 ${tierData.upCrystal}晶</span>
+              </div>
+              ${def.branches.map((br) => `
+                <button data-branch="${br.id}" class="btn-upgrade-branch w-full text-left p-2.5 rounded-xl border transition cursor-pointer ${
+                  canAfford
+                    ? 'bg-purple-950/50 hover:bg-purple-900/60 border-purple-500/45'
+                    : 'bg-slate-900/60 border-slate-800 opacity-65'
+                }">
+                  <div class="text-xs font-bold text-purple-200">${br.name}</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">${br.desc}</div>
+                </button>
+              `).join('')}
+            </div>
+          `;
+        } else {
+          const canAfford = state.gold >= tierData.upGold && state.crystal >= tierData.upCrystal;
+          const nextName = TIER_NAMES[tower.tier + 1];
+          upgradeHtml = `
+            <button id="btn-upgrade-tower" class="w-full py-3.5 lg:py-2.5 px-3.5 lg:px-3 rounded-xl font-bold text-sm lg:text-xs transition cursor-pointer flex items-center justify-between ${
+              canAfford
+                ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20'
+                : 'bg-slate-800 text-slate-400 border border-slate-700'
+            }">
+              <span>进阶至 ${nextName}阶</span>
+              <span class="tabular-nums">${tierData.upGold} 金${tierData.upCrystal > 0 ? ` + ${tierData.upCrystal} 晶` : ''}</span>
+            </button>
+          `;
+        }
+
+        const refund = Math.floor((tower.investedGold || 0) * 0.75);
+        contentEl.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold tier-badge-${tower.tier}">${TIER_NAMES[tower.tier]}阶</span>
+                <h3 class="text-sm font-extrabold text-white">${def.name}${branchLabel}</h3>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-1">${def.desc}</p>
+            </div>
+          </div>
+
+          <div class="bg-slate-900/70 rounded-xl p-2 border border-slate-800 flex items-center justify-between text-xs">
+            <span class="text-slate-400">当前耐久</span>
+            <span class="font-bold text-emerald-300 tabular-nums">${Math.ceil(tower.hp)} / ${Math.ceil(st.maxHp)}</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">${statsHtml}</div>
+
+          ${upgradeHtml}
+
+          ${tower.type !== 'sun' ? `
+            <button id="btn-sell-tower" class="w-full py-3 lg:py-2 rounded-xl bg-rose-950/50 hover:bg-rose-900/60 text-rose-300 border border-rose-800/50 text-sm lg:text-xs font-bold transition cursor-pointer">
+              拆除回收 (+${refund} 金币)
+            </button>
+          ` : ''}
+        `;
+      }
+
+      function renderTechPanel() {
+        const modeEl = document.getElementById('mode-list');
+        if (modeEl) {
+          modeEl.innerHTML = Object.values(GAME_MODES).map((m) => {
+            const active = state.mode === m.id;
+            return `
+              <button data-mode="${m.id}" class="btn-mode p-2 rounded-xl border text-left transition cursor-pointer ${
+                active ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200' : 'bg-slate-900/75 hover:bg-slate-800 border-slate-800 text-slate-300'
+              }">
+                <div class="text-xs font-bold">${m.name}</div>
+                <div class="text-[10px] text-slate-400 mt-0.5">${m.desc}</div>
+              </button>
+            `;
+          }).join('');
+        }
+        const chapEl = document.getElementById('chapter-list');
+        chapEl.innerHTML = Object.values(CHAPTERS).map((c) => {
+          const active = state.chapter === c.id;
+          return `
+            <button data-chapter="${c.id}" class="btn-chapter p-2 rounded-xl border text-center transition cursor-pointer ${
+              active ? 'bg-amber-500/20 border-amber-400 text-amber-200' : 'bg-slate-900/75 hover:bg-slate-800 border-slate-800 text-slate-300'
+            }">
+              <div class="text-xs font-bold">${c.short}</div>
+              <div class="text-[10px] text-slate-400 mt-0.5">收益 x${c.rewardMult}</div>
+            </button>
+          `;
+        }).join('');
+
+        const techEl = document.getElementById('tech-list');
+        techEl.innerHTML = TECH_DEFS.map((td) => {
+          const lv = state.tech[td.id] || 0;
+          const isMax = lv >= td.maxLv;
+          const cost = td.baseCost + lv * td.costStep;
+          const canAfford = !isMax && state.crystal >= cost;
+          return `
+            <div class="p-2.5 rounded-xl bg-slate-900/75 border border-slate-800 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-bold text-slate-100">${td.name}</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-sky-300 font-semibold">Lv.${lv}/${td.maxLv}</span>
+                </div>
+                <div class="text-[11px] text-slate-400 mt-0.5">${td.desc}</div>
+              </div>
+              <button data-tech="${td.id}" class="btn-buy-tech shrink-0 px-3.5 py-2.5 lg:px-2.5 lg:py-1.5 rounded-xl lg:rounded-lg text-xs lg:text-[11px] font-bold transition cursor-pointer ${
+                isMax
+                  ? 'bg-slate-800 text-slate-500 cursor-default'
+                  : canAfford
+                    ? 'bg-sky-500 hover:bg-sky-400 text-slate-950'
+                    : 'bg-slate-800 text-slate-400 border border-slate-700'
+              }">
+                ${isMax ? '满级' : `${cost} 晶`}
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          const isCur = btn.dataset.tab === tabName;
+          btn.className = `tab-btn py-3 lg:py-2.5 text-center transition cursor-pointer border-b-2 ${
+            isCur ? 'text-amber-300 border-amber-400 bg-slate-800/40' : 'text-slate-400 hover:text-slate-200 border-transparent'
+          }`;
+        });
+        document.getElementById('panel-build').classList.toggle('hidden', tabName !== 'build');
+        document.getElementById('panel-inspect').classList.toggle('hidden', tabName !== 'inspect');
+        document.getElementById('panel-tech').classList.toggle('hidden', tabName !== 'tech');
+        if (tabName === 'build') renderBuildPanel();
+        if (tabName === 'inspect') renderInspectPanel();
+        if (tabName === 'tech') renderTechPanel();
+      }
+
+      function updateAllUI() {
+        updateHUD();
+        renderBuildPanel();
+        renderInspectPanel();
+        renderTechPanel();
+      }
+
+      // ==================== INTERACTIONS ====================
+      function tryBuildAt(c, r) {
+        if (!state.buildType) return false;
+        const key = cellKey(c, r);
+        if (state.towers.has(key)) {
+          showToast('该地块已有建筑', 'warn');
+          return false;
+        }
+        const def = TOWER_DEFS[state.buildType];
+        if (state.gold < def.costGold) {
+          showToast(`金币不足，需要 ${def.costGold} 金币`, 'warn');
+          return false;
+        }
+        state.gold -= def.costGold;
+        const hpBoost = state.buildType === 'wall' ? getTechMult('sunHp', 0.20) : 1;
+        state.towers.set(key, {
+          id: nextEntityId++,
+          type: state.buildType,
+          c,
+          r,
+          tier: 0,
+          branch: null,
+          hp: def.tiers[0].maxHp * hpBoost,
+          cooldown: 0,
+          angle: 0,
+          totalDmg: 0,
+          investedGold: def.costGold
+        });
+        Sound.play('build');
+        const pos = cellWorldCenter(c, r);
+        spawnParticles(pos.x, pos.y, '#4ade80', 8);
+        state.selectedCell = { c, r };
+        updateHUD();
+        renderBuildPanel();
+        renderInspectPanel();
+        return true;
+      }
+
+      function tryUpgradeSelected(branchId = null) {
+        if (!state.selectedCell) return;
+        const tower = state.towers.get(cellKey(state.selectedCell.c, state.selectedCell.r));
+        if (!tower || tower.tier >= 3) return;
+        const sun = getSunTower();
+        if (tower.type !== 'sun' && tower.tier + 1 > sun.tier) {
+          showToast(`请先将日光塔升至 ${TIER_NAMES[tower.tier + 1]}阶`, 'warn');
+          return;
+        }
+        const def = TOWER_DEFS[tower.type];
+        const tierData = def.tiers[tower.tier];
+        if (state.gold < tierData.upGold || state.crystal < tierData.upCrystal) {
+          showToast('金币或水晶不足', 'warn');
+          return;
+        }
+        state.gold -= tierData.upGold;
+        state.crystal -= tierData.upCrystal;
+        tower.investedGold += tierData.upGold;
+        tower.tier += 1;
+        if (tower.tier === 3 && branchId) tower.branch = branchId;
+
+        const newSt = computeTowerStats(tower);
+        tower.hp = newSt.maxHp;
+
+        Sound.play('upgrade');
+        const pos = cellWorldCenter(tower.c, tower.r);
+        spawnParticles(pos.x, pos.y, TIER_COLORS[tower.tier], 12);
+        showToast(`${def.name} 已进阶至 ${TIER_NAMES[tower.tier]}阶！`, tower.tier === 3 ? 'purple' : 'good');
+        saveGame(true);
+        updateAllUI();
+      }
+
+      function sellSelectedTower() {
+        if (!state.selectedCell) return;
+        const key = cellKey(state.selectedCell.c, state.selectedCell.r);
+        const tower = state.towers.get(key);
+        if (!tower || tower.type === 'sun') return;
+        const refund = Math.floor((tower.investedGold || 0) * 0.75);
+        state.gold += refund;
+        state.towers.delete(key);
+        state.selectedCell = null;
+        showToast(`已拆除，返还 ${refund} 金币`, 'info');
+        updateAllUI();
+      }
+
+      // Canvas Pan, Zoom & Click
+      canvas.addEventListener('contextmenu', (ev) => ev.preventDefault());
+
+      canvas.addEventListener('pointerdown', (ev) => {
+        if (state.gameOver) return;
+        Sound.init();
+        canvas.setPointerCapture(ev.pointerId);
+        isDragging = true;
+        dragMoved = false;
+        dragStartX = ev.clientX;
+        dragStartY = ev.clientY;
+        camStartX = camera.x;
+        camStartY = camera.y;
+        canvas.style.cursor = 'grabbing';
+      });
+
+      canvas.addEventListener('pointermove', (ev) => {
+        const rect = canvas.getBoundingClientRect();
+        const sx = ev.clientX - rect.left;
+        const sy = ev.clientY - rect.top;
+
+        if (isDragging) {
+          const dx = ev.clientX - dragStartX;
+          const dy = ev.clientY - dragStartY;
+          if (Math.hypot(dx, dy) > 6) dragMoved = true;
+          if (dragMoved) {
+            camera.x = camStartX - dx / camera.zoom;
+            camera.y = camStartY - dy / camera.zoom;
+            clampCamera();
+          }
+        }
+        const w = screenToWorld(sx, sy);
+        state.hoverCell = worldToCell(w.x, w.y);
+      });
+
+      canvas.addEventListener('pointerup', (ev) => {
+        if (!isDragging) return;
+        isDragging = false;
+        canvas.style.cursor = state.buildType ? 'crosshair' : 'grab';
+
+        if (!dragMoved && ev.button === 0 && !state.gameOver) {
+          const rect = canvas.getBoundingClientRect();
+          const w = screenToWorld(ev.clientX - rect.left, ev.clientY - rect.top);
+          const cell = worldToCell(w.x, w.y);
+          if (!cell) return;
+
+          const existing = state.towers.get(cellKey(cell.c, cell.r));
+          if (state.buildType && !existing) {
+            tryBuildAt(cell.c, cell.r);
+          } else if (existing) {
+            state.selectedCell = cell;
+            state.buildType = null;
+            switchTab('inspect');
+          } else {
+            state.selectedCell = null;
+            renderInspectPanel();
+          }
+        }
+      });
+
+      canvas.addEventListener('pointerleave', () => {
+        state.hoverCell = null;
+      });
+
+      canvas.addEventListener('wheel', (ev) => {
+        ev.preventDefault();
+        const rect = canvas.getBoundingClientRect();
+        const sx = ev.clientX - rect.left;
+        const sy = ev.clientY - rect.top;
+        const before = screenToWorld(sx, sy);
+        const factor = ev.deltaY < 0 ? 1.12 : 0.89;
+        camera.zoom = Math.max(camera.minZoom, Math.min(camera.maxZoom, camera.zoom * factor));
+        camera.x = before.x - (sx - canvasW / 2) / camera.zoom;
+        camera.y = before.y - (sy - canvasH / 2) / camera.zoom;
+        clampCamera();
+      }, { passive: false });
+
+      // Minimap click/drag to jump camera
+      let minimapDragging = false;
+      function jumpCameraFromMinimap(ev) {
+        const rect = minimapCanvas.getBoundingClientRect();
+        const mx = Math.max(0, Math.min(rect.width, ev.clientX - rect.left));
+        const my = Math.max(0, Math.min(rect.height, ev.clientY - rect.top));
+        camera.x = (mx / rect.width) * WORLD_W;
+        camera.y = (my / rect.height) * WORLD_H;
+        clampCamera();
+      }
+      minimapCanvas.addEventListener('pointerdown', (ev) => {
+        minimapDragging = true;
+        jumpCameraFromMinimap(ev);
+      });
+      minimapCanvas.addEventListener('pointermove', (ev) => {
+        if (minimapDragging) jumpCameraFromMinimap(ev);
+      });
+      window.addEventListener('pointerup', () => { minimapDragging = false; });
+
+      // Dock Visibility (Mobile Swipe Down/Up + Desktop Z Key)
+      function setDockHidden(hidden) {
+        state.dockHidden = !!hidden;
+        const dock = document.getElementById('control-dock');
+        const pullBar = document.getElementById('dock-pullup-bar');
+        if (dock) dock.classList.toggle('hidden', state.dockHidden);
+        if (pullBar) pullBar.classList.toggle('hidden', !state.dockHidden);
+        requestAnimationFrame(() => resizeCanvas());
+      }
+      function toggleDock() {
+        setDockHidden(!state.dockHidden);
+      }
+
+      document.getElementById('btn-show-dock').addEventListener('click', () => setDockHidden(false));
+
+      // Touch / Pointer Swipe on Mobile Handle & Tabs to Hide (Swipe Down)
+      let dockSwipeStartY = null;
+      const dragHandle = document.getElementById('dock-drag-handle');
+      const dockTabs = document.getElementById('dock-tabs');
+      const pullupBar = document.getElementById('dock-pullup-bar');
+
+      function onDockHideStart(ev) {
+        dockSwipeStartY = ev.touches ? ev.touches[0].clientY : ev.clientY;
+      }
+      function onDockHideEnd(ev) {
+        if (dockSwipeStartY === null) return;
+        const endY = ev.changedTouches ? ev.changedTouches[0].clientY : ev.clientY;
+        const dy = endY - dockSwipeStartY;
+        dockSwipeStartY = null;
+        if (dy > 28) setDockHidden(true);
+      }
+      dragHandle.addEventListener('touchstart', onDockHideStart, { passive: true });
+      dragHandle.addEventListener('touchend', onDockHideEnd, { passive: true });
+      dragHandle.addEventListener('click', () => setDockHidden(true));
+      dockTabs.addEventListener('touchstart', onDockHideStart, { passive: true });
+      dockTabs.addEventListener('touchend', onDockHideEnd, { passive: true });
+
+      // Swipe Up on Pull-up Bar OR Bottom Edge of Stage to Show Dock
+      let pullSwipeStartY = null;
+      function onPullStart(ev) {
+        pullSwipeStartY = ev.touches ? ev.touches[0].clientY : ev.clientY;
+      }
+      function onPullEnd(ev) {
+        if (pullSwipeStartY === null) return;
+        const endY = ev.changedTouches ? ev.changedTouches[0].clientY : ev.clientY;
+        const dy = endY - pullSwipeStartY;
+        pullSwipeStartY = null;
+        if (dy < -24) setDockHidden(false);
+      }
+      pullupBar.addEventListener('touchstart', onPullStart, { passive: true });
+      pullupBar.addEventListener('touchend', onPullEnd, { passive: true });
+
+      stageEl.addEventListener('touchstart', (ev) => {
+        if (!state.dockHidden || !ev.touches || ev.touches.length !== 1) return;
+        const rect = stageEl.getBoundingClientRect();
+        if (ev.touches[0].clientY >= rect.bottom - 72) {
+          pullSwipeStartY = ev.touches[0].clientY;
+        }
+      }, { passive: true });
+      stageEl.addEventListener('touchend', (ev) => {
+        if (!state.dockHidden || pullSwipeStartY === null) return;
+        const endY = ev.changedTouches[0].clientY;
+        const dy = endY - pullSwipeStartY;
+        pullSwipeStartY = null;
+        if (dy < -32) setDockHidden(false);
+      }, { passive: true });
+
+      // Camera Buttons
+      document.getElementById('btn-zoom-in').addEventListener('click', () => {
+        camera.zoom *= 1.18;
+        clampCamera();
+      });
+      document.getElementById('btn-zoom-out').addEventListener('click', () => {
+        camera.zoom *= 0.84;
+        clampCamera();
+      });
+      document.getElementById('btn-cam-center').addEventListener('click', () => centerCamera());
+
+      // Delegated UI Listeners
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('build-list').addEventListener('click', (ev) => {
+        const btn = ev.target.closest('.build-item');
+        if (!btn) return;
+        const type = btn.dataset.build;
+        state.buildType = (state.buildType === type) ? null : type;
+        canvas.style.cursor = state.buildType ? 'crosshair' : 'grab';
+        renderBuildPanel();
+      });
+
+      document.getElementById('btn-cancel-build').addEventListener('click', () => {
+        state.buildType = null;
+        canvas.style.cursor = 'grab';
+        renderBuildPanel();
+      });
+
+      document.getElementById('panel-inspect').addEventListener('click', (ev) => {
+        if (ev.target.closest('#btn-upgrade-tower')) {
+          tryUpgradeSelected(null);
+        } else if (ev.target.closest('.btn-upgrade-branch')) {
+          const brId = ev.target.closest('.btn-upgrade-branch').dataset.branch;
+          tryUpgradeSelected(brId);
+        } else if (ev.target.closest('#btn-sell-tower')) {
+          sellSelectedTower();
+        } else if (ev.target.closest('#btn-jump-sun')) {
+          state.selectedCell = { c: CENTER_C, r: CENTER_R };
+          centerCamera();
+          renderInspectPanel();
+        }
+      });
+
+      document.getElementById('panel-tech').addEventListener('click', (ev) => {
+        const modeBtn = ev.target.closest('.btn-mode');
+        if (modeBtn) {
+          const mId = modeBtn.dataset.mode;
+          if (state.mode !== mId) {
+            state.mode = mId;
+            if (mId === 'finite' && state.day > FINITE_TARGET_DAYS) {
+              initFreshRun(true);
+              showToast('已切换至「有限模式」，开启 50 天通关挑战！', 'good');
+            } else {
+              showToast(`已切换至「${GAME_MODES[mId].name}」：${GAME_MODES[mId].desc}`, 'info');
+            }
+            saveGame(true);
+            updateAllUI();
+          }
+          return;
+        }
+        const chapBtn = ev.target.closest('.btn-chapter');
+        if (chapBtn) {
+          const chId = chapBtn.dataset.chapter;
+          if (state.chapter !== chId) {
+            state.chapter = chId;
+            showToast(`已切换至「${CHAPTERS[chId].name}」：${CHAPTERS[chId].desc}`, 'info');
+            saveGame(true);
+            updateAllUI();
+          }
+          return;
+        }
+        const techBtn = ev.target.closest('.btn-buy-tech');
+        if (techBtn) {
+          const id = techBtn.dataset.tech;
+          const td = TECH_DEFS.find((x) => x.id === id);
+          const lv = state.tech[id] || 0;
+          if (!td || lv >= td.maxLv) return;
+          const cost = td.baseCost + lv * td.costStep;
+          if (state.crystal < cost) {
+            showToast(`水晶不足，需要 ${cost} 水晶`, 'warn');
+            return;
+          }
+          state.crystal -= cost;
+          state.tech[id] = lv + 1;
+          if (id === 'sunHp') {
+            state.towers.forEach((t) => {
+              if (t.type === 'sun' || t.type === 'wall') {
+                t.hp += TOWER_DEFS[t.type].tiers[t.tier].maxHp * 0.20;
+              }
+            });
+          }
+          Sound.play('upgrade');
+          showToast(`${td.name} 升至 Lv.${state.tech[id]}！`, 'good');
+          saveGame(true);
+          updateAllUI();
+        }
+      });
+
+      // Top HUD buttons
+      const speeds = [1, 2, 4];
+      document.getElementById('btn-speed').addEventListener('click', () => {
+        const idx = speeds.indexOf(state.speed);
+        state.speed = speeds[(idx + 1) % speeds.length];
+        document.getElementById('btn-speed').textContent = state.speed + 'x';
+      });
+
+      document.getElementById('btn-pause').addEventListener('click', () => {
+        state.paused = !state.paused;
+        document.getElementById('btn-pause').textContent = state.paused ? '继续' : '暂停';
+        updateHUD();
+      });
+
+      document.getElementById('btn-sound').addEventListener('click', () => {
+        Sound.enabled = !Sound.enabled;
+        document.getElementById('btn-sound').textContent = Sound.enabled ? '音效开' : '静音';
+      });
+
+      document.getElementById('toggle-dmg-num').addEventListener('change', (ev) => {
+        state.showDmgNum = ev.target.checked;
+      });
+
+      document.getElementById('btn-save-now').addEventListener('click', () => saveGame(false));
+      document.getElementById('btn-restart').addEventListener('click', () => initFreshRun(true));
+      document.getElementById('btn-victory-restart').addEventListener('click', () => initFreshRun(true));
+      document.getElementById('btn-victory-endless').addEventListener('click', () => {
+        state.mode = 'endless';
+        state.victory = false;
+        state.paused = false;
+        state.day += 1;
+        if (state.day > state.bestDay) state.bestDay = state.day;
+        document.getElementById('victory-overlay').classList.add('hidden');
+        document.getElementById('btn-pause').textContent = '暂停';
+        showToast(`已转入无限模式，继续挑战第 ${state.day} 天！`, 'purple');
+        saveGame(true);
+        updateAllUI();
+      });
+
+      // Modals
+      const helpModal = document.getElementById('help-modal');
+      document.getElementById('btn-help').addEventListener('click', () => helpModal.classList.remove('hidden'));
+      document.getElementById('btn-close-help').addEventListener('click', () => helpModal.classList.add('hidden'));
+      document.getElementById('btn-help-ok').addEventListener('click', () => helpModal.classList.add('hidden'));
+
+      const resetModal = document.getElementById('reset-modal');
+      document.getElementById('btn-reset-confirm-open').addEventListener('click', () => resetModal.classList.remove('hidden'));
+      document.getElementById('btn-reset-cancel').addEventListener('click', () => resetModal.classList.add('hidden'));
+      document.getElementById('btn-reset-exec').addEventListener('click', () => {
+        resetModal.classList.add('hidden');
+        initFreshRun(true);
+        saveGame(true);
+        showToast('战局已重置，永久科技与水晶已保留', 'info');
+      });
+
+      // Keyboard Shortcuts & WASD Camera Pan
+      window.addEventListener('keydown', (ev) => {
+        if (ev.target.tagName === 'INPUT' || ev.target.tagName === 'TEXTAREA') return;
+        const lower = ev.key.toLowerCase();
+        if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(lower)) {
+          keysHeld.add(lower);
+          return;
+        }
+        const keyMap = { '1': 'arrow', '2': 'frost', '3': 'cannon', '4': 'laser', '5': 'mine', '6': 'thermal', '7': 'wall', '8': 'crystalMine' };
+        if (keyMap[ev.key]) {
+          state.buildType = (state.buildType === keyMap[ev.key]) ? null : keyMap[ev.key];
+          canvas.style.cursor = state.buildType ? 'crosshair' : 'grab';
+          switchTab('build');
+        } else if (ev.code === 'Space') {
+          ev.preventDefault();
+          document.getElementById('btn-pause').click();
+        } else if (lower === 'q') {
+          document.getElementById('btn-speed').click();
+        } else if (lower === 'c') {
+          centerCamera();
+        } else if (lower === 'z') {
+          toggleDock();
+        } else if (ev.key === 'Escape') {
+          state.buildType = null;
+          canvas.style.cursor = 'grab';
+          renderBuildPanel();
+        }
+      });
+
+      window.addEventListener('keyup', (ev) => {
+        keysHeld.delete(ev.key.toLowerCase());
+      });
+
+      // ==================== MAIN LOOP ====================
+      let uiTick = 0;
+      let autoSaveTick = 0;
+
+      function gameLoop(ts) {
+        if (!lastFrameTs) lastFrameTs = ts;
+        const dt = Math.min(0.1, (ts - lastFrameTs) / 1000);
+        lastFrameTs = ts;
+
+        stepSimulation(dt);
+        render();
+
+        uiTick += dt;
+        if (uiTick >= 0.2) {
+          uiTick = 0;
+          updateHUD();
+          if (state.activeTab === 'build') renderBuildPanel();
+        }
+
+        autoSaveTick += dt;
+        if (autoSaveTick >= 15) {
+          autoSaveTick = 0;
+          saveGame(true);
+        }
+
+        animFrameId = requestAnimationFrame(gameLoop);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      window.onload = function () {
+        if (animFrameId) cancelAnimationFrame(animFrameId);
+        if (!loadGame()) {
+          initFreshRun(true);
+        }
+        resizeCanvas();
+        updateAllUI();
+        animFrameId = requestAnimationFrame(gameLoop);
+      };
+    })();
+  </script>
+</body>
+</html>
